@@ -89,9 +89,278 @@
 
       <div id="content"><div id='filecontents'><h1 id="news">News</h1>
 
-<h2 id="version-3-7-4">3.7.4 - 2025-12-23</h2>
+<h2 id="version-3-8-0">3.8.0 - 2026-12-07</h2>
 
 <h3 id="section">改良</h3>
+
+<ul>
+  <li>Added support for Ractor based parallel test running. You can use
+it by the <code>--parallel=ractor</code> option. You need Ruby 4.1 or later.
+Tests run in non-main Ractors. If the tests pass, the tested code
+works in a non-main Ractor. You can disable parallel test running
+per test case by defining <code>parallel_safe?</code> class method that
+returns <code>false</code>. The test case runs in the main Ractor.
+    <ul>
+      <li>GH-235</li>
+      <li>GH-411</li>
+      <li>GH-414</li>
+      <li>GH-415</li>
+      <li>GH-416</li>
+      <li>GH-417</li>
+      <li>GH-418</li>
+      <li>GH-419</li>
+      <li>GH-420</li>
+      <li>GH-423</li>
+      <li>GH-424</li>
+      <li>GH-425</li>
+      <li>GH-426</li>
+      <li>GH-427</li>
+      <li>GH-428</li>
+      <li>GH-431</li>
+      <li>GH-433</li>
+      <li>GH-434</li>
+      <li>Co authored by Naoto Ono</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="section-1">修正</h3>
+
+<ul>
+  <li>Suppressed method redefined warnings with the
+<code>--notify-no-assertions</code> option.
+    <ul>
+      <li>GH-427</li>
+    </ul>
+  </li>
+  <li>parallel: thread: Fixed a bug that tests in a sub test case don’t
+run when the parent test case has startup/shutdown (test case level
+setup/teardown).
+    <ul>
+      <li>GH-429</li>
+      <li>GH-430</li>
+    </ul>
+  </li>
+  <li>parallel: thread: Fixed a bug that <code>parallel_safe?</code> is ignored
+when the test case has startup/shutdown.
+    <ul>
+      <li>GH-432</li>
+    </ul>
+  </li>
+  <li>parallel: process: Fixed a bug that filters such as the <code>-n</code>
+option are ignored when the test case has startup/shutdown.
+    <ul>
+      <li>GH-434</li>
+    </ul>
+  </li>
+  <li>parallel: process: Fixed a bug that tests declared with
+<code>Test::Unit::TestCase.ractor</code> don’t run when the test case has
+startup/shutdown.
+    <ul>
+      <li>GH-434</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="section-2">感謝</h3>
+
+<ul>
+  <li>Naoto Ono</li>
+</ul>
+
+<h2 id="version-3-7-9">3.7.9 - 2026-11-24</h2>
+
+<h3 id="section-3">改良</h3>
+
+<ul>
+  <li>Added support for running test files in Ruby::Box. test-unit
+loads each test file with suffix <code>.box.rb</code> (e.g.
+<code>test_xxx.box.rb</code>) in its own Ruby::Box. So monkey patches in the
+file don’t affect other test files. You need Ruby 4.1 or later
+with <code>RUBY_BOX=1</code>. The <code>--parallel</code> option isn’t supported for
+these files yet.
+    <ul>
+      <li>GH-382</li>
+      <li>GH-384</li>
+      <li>GH-385</li>
+      <li>GH-386</li>
+      <li>GH-388</li>
+      <li>GH-389</li>
+      <li>Patch by Satoshi Tagomori</li>
+    </ul>
+  </li>
+  <li>Added Minitest compatible methods. You can use them when you
+migrate your tests from Minitest. They also make test-unit easier
+to use with Active Support.
+    <ul>
+      <li><code>skip</code>: Omits the rest of the test like <code>omit</code>.</li>
+      <li><code>assertions</code> and <code>assertions=</code>: Reads and writes the number of
+assertions in the test.</li>
+      <li><code>capture_io</code>: Same as <code>capture_output</code>.</li>
+      <li><code>assert_output</code>: Asserts the output to <code>$stdout</code> and <code>$stderr</code>
+in the block.</li>
+      <li><code>skipped?</code>: Returns whether the test is omitted.</li>
+      <li><code>error?</code>: Returns whether an error occurred in the test.</li>
+      <li><code>assert_silent</code>: Asserts no output to <code>$stdout</code> and <code>$stderr</code>
+in the block.</li>
+      <li>GH-390</li>
+      <li>GH-392</li>
+      <li>GH-394</li>
+      <li>GH-395</li>
+      <li>GH-396</li>
+      <li>GH-397</li>
+      <li>GH-399</li>
+      <li>GH-400</li>
+      <li>Suggested by Akira Matsuda</li>
+    </ul>
+  </li>
+  <li><code>capture_output</code>: Improved thread safety. Calls from multiple
+threads now run one by one.
+    <ul>
+      <li>GH-390</li>
+      <li>GH-391</li>
+    </ul>
+  </li>
+  <li>testcase: <code>Test::Unit::TestCase::FINISHED_OBJECT</code> listeners can’t
+read instance variables added during the test run now. This is a
+preparation for the Ractor based runner.
+    <ul>
+      <li>GH-235</li>
+      <li>GH-405</li>
+      <li>Co authored by Naoto Ono</li>
+    </ul>
+  </li>
+  <li>priority: The priority mode now reads <code>$0</code> when
+<code>test/unit/priority.rb</code> is loaded. It doesn’t use a new value
+assigned to <code>$0</code> after that. This is a preparation for the Ractor
+based runner.
+    <ul>
+      <li>GH-235</li>
+      <li>GH-406</li>
+      <li>Co authored by Naoto Ono</li>
+    </ul>
+  </li>
+  <li>color-scheme: <code>Test::Unit::ColorScheme.default</code> now returns a new
+object every time. If you change the returned object, the next
+call doesn’t return your change. This is a preparation for the
+Ractor based runner.
+    <ul>
+      <li>GH-235</li>
+      <li>GH-408</li>
+      <li>Co authored by Naoto Ono</li>
+    </ul>
+  </li>
+  <li>Added the <code>--notify-no-assertions</code> option. It notifies you of
+passed tests without assertions. Such tests may verify nothing.
+This is disabled by default. You can also enable it per test case
+by <code>self.notify_no_assertions = true</code>.
+    <ul>
+      <li>GH-390</li>
+      <li>GH-403</li>
+    </ul>
+  </li>
+  <li>parallel: Added <code>ractor</code> to the <code>--parallel</code> option. This is a
+preparation. The Ractor based runner isn’t available yet.
+    <ul>
+      <li>GH-235</li>
+      <li>GH-410</li>
+      <li>Co authored by Naoto Ono</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="section-4">感謝</h3>
+
+<ul>
+  <li>Satoshi Tagomori</li>
+  <li>Akira Matsuda</li>
+  <li>Naoto Ono</li>
+</ul>
+
+<h2 id="version-3-7-8">3.7.8 - 2026-06-05</h2>
+
+<h3 id="section-5">改良</h3>
+
+<ul>
+  <li>parallel: process: Improved performance on Windows.
+    <ul>
+      <li>GH-368</li>
+    </ul>
+  </li>
+  <li>Improved compatibility with Ruby::Box on <code>$!</code>.
+    <ul>
+      <li>GH-370</li>
+      <li>Patch by MATSUMOTO Katsuyoshi</li>
+    </ul>
+  </li>
+  <li>doc: Added a process option in parallel options.
+    <ul>
+      <li>GH-373</li>
+    </ul>
+  </li>
+  <li>Improved the <code>-I</code> option. You can prepend load paths to prioritize
+your development library over the system library.
+    <ul>
+      <li>ruby/rubygems#9572</li>
+      <li>GH-375</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="section-6">感謝</h3>
+
+<ul>
+  <li>MATSUMOTO Katsuyoshi</li>
+</ul>
+
+<h2 id="version-3-7-7">3.7.7 - 2026-01-01</h2>
+
+<h3 id="section-7">修正</h3>
+
+<ul>
+  <li>Fixed a bug that <code>NoMemoryError</code> occurred with RBS tests + MSVC Ruby.
+    <ul>
+      <li>GH-358</li>
+      <li>GH-363</li>
+      <li>Reported by Nobuyoshi Nakada</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="section-8">感謝</h3>
+
+<ul>
+  <li>Nobuyoshi Nakada</li>
+</ul>
+
+<h2 id="version-3-7-6">3.7.6 - 2025-12-25</h2>
+
+<h3 id="section-9">修正</h3>
+
+<ul>
+  <li>Fixed a bug that <code>sub_test_case</code> may cause a runtime error. This 
+also covers a minor case.
+    <ul>
+      <li>GH-359</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="version-3-7-5">3.7.5 - 2025-12-24</h2>
+
+<h3 id="section-10">修正</h3>
+
+<ul>
+  <li>Fixed a bug that <code>sub_test_case</code> may cause a runtime error.
+    <ul>
+      <li>GH-355</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="version-3-7-4">3.7.4 - 2025-12-23</h2>
+
+<h3 id="section-11">改良</h3>
 
 <ul>
   <li>Added support for process based parallel test running. You can use
@@ -130,7 +399,7 @@ teardown are defined now run in the same thread.
   </li>
 </ul>
 
-<h3 id="section-1">修正</h3>
+<h3 id="section-12">修正</h3>
 
 <ul>
   <li>parallel: thread: Fixed a bug that running tests failed with the
@@ -142,7 +411,7 @@ teardown are defined now run in the same thread.
   </li>
 </ul>
 
-<h3 id="section-2">感謝</h3>
+<h3 id="section-13">感謝</h3>
 
 <ul>
   <li>Naoto Ono</li>
@@ -150,7 +419,7 @@ teardown are defined now run in the same thread.
 
 <h2 id="version-3-7-3">3.7.3 - 2025-11-26</h2>
 
-<h3 id="section-3">改良</h3>
+<h3 id="section-14">改良</h3>
 
 <ul>
   <li>Removed duplicated power_assert require code.
@@ -161,7 +430,7 @@ teardown are defined now run in the same thread.
   </li>
 </ul>
 
-<h3 id="section-4">感謝</h3>
+<h3 id="section-15">感謝</h3>
 
 <ul>
   <li>Nobuyoshi Nakada</li>
@@ -169,7 +438,7 @@ teardown are defined now run in the same thread.
 
 <h2 id="version-3-7-2">3.7.2 - 2025-11-25</h2>
 
-<h3 id="section-5">改良</h3>
+<h3 id="section-16">改良</h3>
 
 <ul>
   <li>Suppressed warnings from power_assert.
@@ -180,7 +449,7 @@ teardown are defined now run in the same thread.
   </li>
 </ul>
 
-<h3 id="section-6">感謝</h3>
+<h3 id="section-17">感謝</h3>
 
 <ul>
   <li>Nobuyoshi Nakada</li>
@@ -188,7 +457,7 @@ teardown are defined now run in the same thread.
 
 <h2 id="version-3-7-1">3.7.1 - 2025-11-03</h2>
 
-<h3 id="section-7">改良</h3>
+<h3 id="section-18">改良</h3>
 
 <ul>
   <li>Used absolute path instead of relative path for autoload.
@@ -207,7 +476,7 @@ teardown are defined now run in the same thread.
   </li>
 </ul>
 
-<h3 id="section-8">感謝</h3>
+<h3 id="section-19">感謝</h3>
 
 <ul>
   <li>nicholas a. evans</li>
@@ -216,7 +485,7 @@ teardown are defined now run in the same thread.
 
 <h2 id="version-3-7-0">3.7.0 - 2025-07-06</h2>
 
-<h3 id="section-9">修正</h3>
+<h3 id="section-20">修正</h3>
 
 <ul>
   <li>Fixed a bug that <code>Test::Unit::TestCase</code> and <code>Test::Unit::AutoRunner</code>
@@ -230,7 +499,7 @@ to these constants.
   </li>
 </ul>
 
-<h3 id="section-10">感謝</h3>
+<h3 id="section-21">感謝</h3>
 
 <ul>
   <li>Mamoru TASAKA</li>
@@ -238,7 +507,7 @@ to these constants.
 
 <h2 id="version-3-6-9">3.6.9 - 2025-06-29</h2>
 
-<h3 id="section-11">改良</h3>
+<h3 id="section-22">改良</h3>
 
 <ul>
   <li>doc: test: Added one-line style to declare <code>Ractor</code> test.
@@ -264,7 +533,7 @@ files.
   </li>
 </ul>
 
-<h3 id="section-12">感謝</h3>
+<h3 id="section-23">感謝</h3>
 
 <ul>
   <li>MSP-Greg</li>
@@ -272,7 +541,7 @@ files.
 
 <h2 id="version-3-6-8">3.6.8 - 2025-04-05</h2>
 
-<h3 id="section-13">改良</h3>
+<h3 id="section-24">改良</h3>
 
 <ul>
   <li><code>test-unit</code>: Added. You can use this instead of creating a custom
@@ -306,7 +575,7 @@ specifying default options, and is handier than using <code>.test-unit.yml</code
   </li>
 </ul>
 
-<h3 id="section-14">修正</h3>
+<h3 id="section-25">修正</h3>
 
 <ul>
   <li>parallel: thread: Fixed shutdown execution order.
@@ -324,7 +593,7 @@ runs are not garbage collected after each test run.
   </li>
 </ul>
 
-<h3 id="section-15">感謝</h3>
+<h3 id="section-26">感謝</h3>
 
 <ul>
   <li>
@@ -337,7 +606,7 @@ runs are not garbage collected after each test run.
 
 <h2 id="version-3-6-7">3.6.7 - 2024-12-17</h2>
 
-<h3 id="section-16">修正</h3>
+<h3 id="section-27">修正</h3>
 
 <ul>
   <li>Fixed a bug that test-unit doesn’t work with Ruby &lt; 2.5.</li>
@@ -345,7 +614,7 @@ runs are not garbage collected after each test run.
 
 <h2 id="version-3-6-6">3.6.6 - 2024-12-17</h2>
 
-<h3 id="section-17">改良</h3>
+<h3 id="section-28">改良</h3>
 
 <ul>
   <li>Improved backward compatibility for the <code>Test::Unit::TestCase#run</code>
@@ -358,7 +627,7 @@ old scripts that do it. (Mainly, I did it…)
   </li>
 </ul>
 
-<h3 id="section-18">感謝</h3>
+<h3 id="section-29">感謝</h3>
 
 <ul>
   <li>Mamoru TASAKA</li>
@@ -366,7 +635,7 @@ old scripts that do it. (Mainly, I did it…)
 
 <h2 id="version-3-6-5">3.6.5 - 2024-12-15</h2>
 
-<h3 id="section-19">修正</h3>
+<h3 id="section-30">修正</h3>
 
 <ul>
   <li>parallel: thread: Fixed a bug that we can’t use <code>pend</code> and <code>notify</code>.
@@ -378,7 +647,7 @@ old scripts that do it. (Mainly, I did it…)
   </li>
 </ul>
 
-<h3 id="section-20">感謝</h3>
+<h3 id="section-31">感謝</h3>
 
 <ul>
   <li>
@@ -391,7 +660,7 @@ old scripts that do it. (Mainly, I did it…)
 
 <h2 id="version-3-6-4">3.6.4 - 2024-11-28</h2>
 
-<h3 id="section-21">改良</h3>
+<h3 id="section-32">改良</h3>
 
 <ul>
   <li>Added support for Ruby 3.4.0.</li>
@@ -399,7 +668,7 @@ old scripts that do it. (Mainly, I did it…)
 
 <h2 id="version-3-6-3">3.6.3 - 2024-11-24</h2>
 
-<h3 id="section-22">改良</h3>
+<h3 id="section-33">改良</h3>
 
 <ul>
   <li>Added support for thread based parallel test running. You can use
@@ -432,7 +701,7 @@ method that returns <code>false</code>.
   </li>
 </ul>
 
-<h3 id="section-23">感謝</h3>
+<h3 id="section-34">感謝</h3>
 
 <ul>
   <li>
@@ -445,7 +714,7 @@ method that returns <code>false</code>.
 
 <h2 id="version-3-6-2">3.6.2 - 2024-02-16</h2>
 
-<h3 id="section-24">改良</h3>
+<h3 id="section-35">改良</h3>
 
 <ul>
   <li>
@@ -459,7 +728,7 @@ only whie each test is running.</p>
   </li>
 </ul>
 
-<h3 id="section-25">感謝</h3>
+<h3 id="section-36">感謝</h3>
 
 <ul>
   <li>Yusuke Endoh</li>
@@ -467,7 +736,7 @@ only whie each test is running.</p>
 
 <h2 id="version-3-6-1">3.6.1 - 2023-06-25</h2>
 
-<h3 id="section-26">改良</h3>
+<h3 id="section-37">改良</h3>
 
 <ul>
   <li>collector: load: Improved performance when a large number of test
@@ -476,7 +745,7 @@ files exist.
 [Patch by akira yamada]</li>
 </ul>
 
-<h3 id="section-27">感謝</h3>
+<h3 id="section-38">感謝</h3>
 
 <ul>
   <li>akira yamada</li>
@@ -484,7 +753,7 @@ files exist.
 
 <h2 id="version-3-6-0">3.6.0 - 2023-05-25</h2>
 
-<h3 id="section-28">改良</h3>
+<h3 id="section-39">改良</h3>
 
 <ul>
   <li>UI: console: Use <code>--progress-style=fault-only</code> with non-tty output
@@ -493,7 +762,7 @@ by default.</li>
 
 <h2 id="version-3-5-9">3.5.9 - 2023-05-25</h2>
 
-<h3 id="section-29">改良</h3>
+<h3 id="section-40">改良</h3>
 
 <ul>
   <li>UI: console: Use <code>--progress-style=mark</code> with <code>--verbose=verbose</code>
@@ -502,7 +771,7 @@ by default.</li>
 
 <h2 id="version-3-5-8">3.5.8 - 2023-05-12</h2>
 
-<h3 id="section-30">改良</h3>
+<h3 id="section-41">改良</h3>
 
 <ul>
   <li>
@@ -527,7 +796,7 @@ by default.</li>
   </li>
 </ul>
 
-<h3 id="section-31">感謝</h3>
+<h3 id="section-42">感謝</h3>
 
 <ul>
   <li>
@@ -540,7 +809,7 @@ by default.</li>
 
 <h2 id="version-3-5-7">3.5.7 - 2022-12-15</h2>
 
-<h3 id="section-32">改良</h3>
+<h3 id="section-43">改良</h3>
 
 <ul>
   <li>[UI][console]: Changed to use color escape sequence for each line
@@ -549,7 +818,7 @@ instead of each output that may consist with multiple lines.</li>
 
 <h2 id="version-3-5-6">3.5.6 - 2022-12-15</h2>
 
-<h3 id="section-33">改良</h3>
+<h3 id="section-44">改良</h3>
 
 <ul>
   <li>[UI][console]: Enabled 256 colors output on GitHub Actions by default.</li>
@@ -557,14 +826,14 @@ instead of each output that may consist with multiple lines.</li>
 
 <h2 id="version-3-5-5">3.5.5 - 2022-10-04</h2>
 
-<h3 id="section-34">修正</h3>
+<h3 id="section-45">修正</h3>
 
 <ul>
   <li>Suppressed a warning.
 <a href="https://github.com/test-unit/test-unit/issues/219">GitHub#219</a>[Patch by Kenichi Kamiya]</li>
 </ul>
 
-<h3 id="section-35">感謝</h3>
+<h3 id="section-46">感謝</h3>
 
 <ul>
   <li>Kenichi Kamiya</li>
@@ -572,7 +841,7 @@ instead of each output that may consist with multiple lines.</li>
 
 <h2 id="version-3-5-4">3.5.4 - 2022-10-04</h2>
 
-<h3 id="section-36">改良</h3>
+<h3 id="section-47">改良</h3>
 
 <ul>
   <li>
@@ -585,7 +854,7 @@ instead of each output that may consist with multiple lines.</li>
   </li>
 </ul>
 
-<h3 id="section-37">感謝</h3>
+<h3 id="section-48">感謝</h3>
 
 <ul>
   <li>
@@ -598,14 +867,14 @@ instead of each output that may consist with multiple lines.</li>
 
 <h2 id="version-3-5-3">3.5.3 - 2021-12-20</h2>
 
-<h3 id="section-38">改良</h3>
+<h3 id="section-49">改良</h3>
 
 <ul>
   <li>Made how to sub test case generation customizable.
 <a href="https://github.com/test-unit/test-unit/issues/207">GitHub#207</a>[Patch by Akira Matsuda]</li>
 </ul>
 
-<h3 id="section-39">感謝</h3>
+<h3 id="section-50">感謝</h3>
 
 <ul>
   <li>Akira Matsuda</li>
@@ -613,14 +882,14 @@ instead of each output that may consist with multiple lines.</li>
 
 <h2 id="version-3-5-2">3.5.2 - 2021-12-10</h2>
 
-<h3 id="section-40">改良</h3>
+<h3 id="section-51">改良</h3>
 
 <ul>
   <li>Required <code>fileutils</code> lazy.
 <a href="https://github.com/test-unit/test-unit/issues/206">GitHub#206</a>[Patch by David Rodríguez]</li>
 </ul>
 
-<h3 id="section-41">感謝</h3>
+<h3 id="section-52">感謝</h3>
 
 <ul>
   <li>David Rodríguez</li>
@@ -628,14 +897,14 @@ instead of each output that may consist with multiple lines.</li>
 
 <h2 id="version-3-5-1">3.5.1 - 2021-11-08</h2>
 
-<h3 id="section-42">修正</h3>
+<h3 id="section-53">修正</h3>
 
 <ul>
   <li>Fixed a bug that <code>keep: true</code> is ignored when data set is
 generated by block. [Reported by Kenta Murata]</li>
 </ul>
 
-<h3 id="section-43">感謝</h3>
+<h3 id="section-54">感謝</h3>
 
 <ul>
   <li>Kenta Murata</li>
@@ -643,7 +912,7 @@ generated by block. [Reported by Kenta Murata]</li>
 
 <h2 id="version-3-5-0">3.5.0 - 2021-10-18</h2>
 
-<h3 id="section-44">修正</h3>
+<h3 id="section-55">修正</h3>
 
 <ul>
   <li>Fixed a bug that <code>keep: true</code> is ignored when the last <code>data</code>
@@ -652,7 +921,7 @@ doesn’t have <code>keep: true</code>.</li>
 
 <h2 id="version-3-4-9">3.4.9 - 2021-10-18</h2>
 
-<h3 id="section-45">改良</h3>
+<h3 id="section-56">改良</h3>
 
 <ul>
   <li>Added support for labeling each variable values by using <code>Hash</code>.</li>
@@ -660,7 +929,7 @@ doesn’t have <code>keep: true</code>.</li>
 
 <h2 id="version-3-4-8">3.4.8 - 2021-10-11</h2>
 
-<h3 id="section-46">改良</h3>
+<h3 id="section-57">改良</h3>
 
 <ul>
   <li>Added support for omitting Ractor tests on Ruby 2.7 or earlier
@@ -669,14 +938,14 @@ automatically.</li>
 
 <h2 id="version-3-4-7">3.4.7 - 2021-09-14</h2>
 
-<h3 id="section-47">修正</h3>
+<h3 id="section-58">修正</h3>
 
 <ul>
   <li>Suppressed a warning on Ruby 2.
 <a href="https://github.com/test-unit/test-unit/issues/205">GitHub#205</a>[Patch by Kenichi Kamiya]</li>
 </ul>
 
-<h3 id="section-48">感謝</h3>
+<h3 id="section-59">感謝</h3>
 
 <ul>
   <li>Kenichi Kamiya</li>
@@ -684,7 +953,7 @@ automatically.</li>
 
 <h2 id="version-3-4-6">3.4.6 - 2021-09-11</h2>
 
-<h3 id="section-49">改良</h3>
+<h3 id="section-60">改良</h3>
 
 <ul>
   <li>
@@ -699,7 +968,7 @@ Ractor.</p>
 
 <h2 id="version-3-4-5">3.4.5 - 2021-09-04</h2>
 
-<h3 id="section-50">改良</h3>
+<h3 id="section-61">改良</h3>
 
 <ul>
   <li>
@@ -720,14 +989,14 @@ Ractor.</p>
   </li>
 </ul>
 
-<h3 id="section-51">修正</h3>
+<h3 id="section-62">修正</h3>
 
 <ul>
   <li>Fixed typos in documents.
 <a href="https://github.com/test-unit/test-unit/issues/189">GitHub#189</a><a href="https://github.com/test-unit/test-unit/issues/190">GitHub#190</a><a href="https://github.com/test-unit/test-unit/issues/195">GitHub#195</a><a href="https://github.com/test-unit/test-unit/issues/197">GitHub#197</a>[Patch by Kenichi Kamiya]</li>
 </ul>
 
-<h3 id="section-52">感謝</h3>
+<h3 id="section-63">感謝</h3>
 
 <ul>
   <li>Kenichi Kamiya</li>
@@ -735,7 +1004,7 @@ Ractor.</p>
 
 <h2 id="version-3-4-4">3.4.4 - 2021-06-04</h2>
 
-<h3 id="section-53">改良</h3>
+<h3 id="section-64">改良</h3>
 
 <ul>
   <li>Renamed <code>assert_all?</code> to <code>assert_all</code>. <code>assert_all?</code> is deprecated
@@ -744,7 +1013,7 @@ but is available.</li>
 
 <h2 id="version-3-4-3">3.4.3 - 2021-06-04</h2>
 
-<h3 id="section-54">改良</h3>
+<h3 id="section-65">改良</h3>
 
 <ul>
   <li>
@@ -760,7 +1029,7 @@ but is available.</li>
 
 <h2 id="version-3-4-2">3.4.2 - 2021-05-30</h2>
 
-<h3 id="section-55">改良</h3>
+<h3 id="section-66">改良</h3>
 
 <ul>
   <li>[UI][console]: Improved diff readability for no color
@@ -769,7 +1038,7 @@ case. Character based diff marks are always showed.</li>
 
 <h2 id="version-3-4-1">3.4.1 - 2021-04-19</h2>
 
-<h3 id="section-56">修正</h3>
+<h3 id="section-67">修正</h3>
 
 <ul>
   <li>Fixed a bug that <code>setup</code>/<code>cleanup</code>/<code>teardown</code> with block may be
@@ -778,7 +1047,7 @@ block. It’s caused only with Ruby 2.6 or earlier.
 <a href="https://github.com/test-unit/test-unit/issues/179">GitHub#179</a>[Reported by akira yamada]</li>
 </ul>
 
-<h3 id="section-57">感謝</h3>
+<h3 id="section-68">感謝</h3>
 
 <ul>
   <li>akira yamada</li>
@@ -786,7 +1055,7 @@ block. It’s caused only with Ruby 2.6 or earlier.
 
 <h2 id="version-3-4-0">3.4.0 - 2021-01-30</h2>
 
-<h3 id="section-58">改良</h3>
+<h3 id="section-69">改良</h3>
 
 <ul>
   <li>Enable deprecated warnings by default.</li>
@@ -794,14 +1063,14 @@ block. It’s caused only with Ruby 2.6 or earlier.
 
 <h2 id="version-3-3-9">3.3.9 - 2020-12-29</h2>
 
-<h3 id="section-59">改良</h3>
+<h3 id="section-70">改良</h3>
 
 <ul>
   <li><code>assert_not_match</code>: Add support for <code>String</code> as pattern.
 <a href="https://github.com/test-unit/test-unit/issues/178">GitHub#178</a>[Patch by David Rodríguez]</li>
 </ul>
 
-<h3 id="section-60">感謝</h3>
+<h3 id="section-71">感謝</h3>
 
 <ul>
   <li>David Rodríguez</li>
@@ -809,7 +1078,7 @@ block. It’s caused only with Ruby 2.6 or earlier.
 
 <h2 id="version-3-3-8">3.3.8 - 2020-12-25</h2>
 
-<h3 id="section-61">改良</h3>
+<h3 id="section-72">改良</h3>
 
 <ul>
   <li>[UI][console]: Removed reverse mode because Ruby 3.0 reverts
@@ -818,7 +1087,7 @@ reverse backtrace.</li>
 
 <h2 id="version-3-3-7">3.3.7 - 2020-11-18</h2>
 
-<h3 id="section-62">改良</h3>
+<h3 id="section-73">改良</h3>
 
 <ul>
   <li>
@@ -842,14 +1111,14 @@ reverse backtrace.</li>
   </li>
 </ul>
 
-<h3 id="section-63">修正</h3>
+<h3 id="section-74">修正</h3>
 
 <ul>
   <li>Fixed a typo in <code>--help</code> output:
 <a href="https://github.com/test-unit/test-unit/issues/176">GitHub#176</a>[Patch by icm7216]</li>
 </ul>
 
-<h3 id="section-64">感謝</h3>
+<h3 id="section-75">感謝</h3>
 
 <ul>
   <li>
@@ -865,7 +1134,7 @@ reverse backtrace.</li>
 
 <h2 id="version-3-3-6">3.3.6 - 2020-06-10</h2>
 
-<h3 id="section-65">改良</h3>
+<h3 id="section-76">改良</h3>
 
 <ul>
   <li>
@@ -887,7 +1156,7 @@ reverse backtrace.</li>
   </li>
 </ul>
 
-<h3 id="section-66">感謝</h3>
+<h3 id="section-77">感謝</h3>
 
 <ul>
   <li>
@@ -900,14 +1169,14 @@ reverse backtrace.</li>
 
 <h2 id="version-3-3-5">3.3.5 - 2020-01-10</h2>
 
-<h3 id="section-67">改良</h3>
+<h3 id="section-78">改良</h3>
 
 <ul>
   <li>Improved code snippet showing with different default external encoding.
 <a href="https://github.com/test-unit/test-unit/issues/166">GitHub#166</a>[Patch by Yuta Iwama]</li>
 </ul>
 
-<h3 id="section-68">感謝</h3>
+<h3 id="section-79">感謝</h3>
 
 <ul>
   <li>Yuta Iwama</li>
@@ -915,7 +1184,7 @@ reverse backtrace.</li>
 
 <h2 id="version-3-3-4">3.3.4 - 2019-09-30</h2>
 
-<h3 id="section-69">改良</h3>
+<h3 id="section-80">改良</h3>
 
 <ul>
   <li>
@@ -928,7 +1197,7 @@ reverse backtrace.</li>
   </li>
 </ul>
 
-<h3 id="section-70">感謝</h3>
+<h3 id="section-81">感謝</h3>
 
 <ul>
   <li>
@@ -950,7 +1219,7 @@ special characters such as <code>?</code> can’t be used on Windows.</li>
 
 <h2 id="version-3-3-2">3.3.2 - 2019-04-11</h2>
 
-<h3 id="section-71">修正</h3>
+<h3 id="section-82">修正</h3>
 
 <ul>
   <li>Fixed a bug that <code>Test::Unit::Collector::Load</code> doesn’t load test
@@ -959,7 +1228,7 @@ name as test files in upper directories.
 [Reported by Kenta Murata]</li>
 </ul>
 
-<h3 id="section-72">感謝</h3>
+<h3 id="section-83">感謝</h3>
 
 <ul>
   <li>Kenta Murata</li>
@@ -967,7 +1236,7 @@ name as test files in upper directories.
 
 <h2 id="version-3-3-1">3.3.1 - 2019-03-27</h2>
 
-<h3 id="section-73">改良</h3>
+<h3 id="section-84">改良</h3>
 
 <ul>
   <li>Added support for <code>Test::Unit::AssertionFailedError#user_message</code>
@@ -976,7 +1245,7 @@ assertions.
 <a href="https://github.com/test-unit/test-unit/issues/162">GitHub#162</a>[Reported by xgraffm]</li>
 </ul>
 
-<h3 id="section-74">感謝</h3>
+<h3 id="section-85">感謝</h3>
 
 <ul>
   <li>xgraffm</li>
@@ -984,7 +1253,7 @@ assertions.
 
 <h2 id="version-3-3-0">3.3.0 - 2019-01-23</h2>
 
-<h3 id="section-75">改良</h3>
+<h3 id="section-86">改良</h3>
 
 <ul>
   <li>
@@ -1005,7 +1274,7 @@ threads.
   </li>
 </ul>
 
-<h3 id="section-76">修正</h3>
+<h3 id="section-87">修正</h3>
 
 <ul>
   <li>Fixed a code snippet fetch failure when source code isn’t UTF-8
@@ -1013,7 +1282,7 @@ and the default external encoding is set to not UTF-8.
 <a href="https://github.com/test-unit/test-unit/issues/161">GitHub#161</a>[Reported by masa kunikata]</li>
 </ul>
 
-<h3 id="section-77">感謝</h3>
+<h3 id="section-88">感謝</h3>
 
 <ul>
   <li>
@@ -1029,7 +1298,7 @@ and the default external encoding is set to not UTF-8.
 
 <h2 id="version-3-2-9">3.2.9 - 2018-12-01</h2>
 
-<h3 id="section-78">改良</h3>
+<h3 id="section-89">改良</h3>
 
 <ul>
   <li>
@@ -1113,7 +1382,7 @@ end
 
 <h2 id="version-3-2-8">3.2.8 - 2018-05-13</h2>
 
-<h3 id="section-79">改良</h3>
+<h3 id="section-90">改良</h3>
 
 <ul>
   <li>[UI][console]: Changed to put code snippet before backtrace on
@@ -1122,7 +1391,7 @@ reverse mode.</li>
 
 <h2 id="version-3-2-7">3.2.7 - 2017-12-12</h2>
 
-<h3 id="section-80">改良</h3>
+<h3 id="section-91">改良</h3>
 
 <ul>
   <li>
@@ -1140,7 +1409,7 @@ tty output.</p>
   </li>
 </ul>
 
-<h3 id="section-81">修正</h3>
+<h3 id="section-92">修正</h3>
 
 <ul>
   <li>
@@ -1152,7 +1421,7 @@ tty output.</p>
   </li>
 </ul>
 
-<h3 id="section-82">感謝</h3>
+<h3 id="section-93">感謝</h3>
 
 <ul>
   <li>
@@ -1168,14 +1437,14 @@ tty output.</p>
 
 <h2 id="version-3-2-6">3.2.6 - 2017-09-21</h2>
 
-<h3 id="section-83">改良</h3>
+<h3 id="section-94">改良</h3>
 
 <ul>
   <li>Changed test file require failure to error from omission.
 <a href="https://github.com/test-unit/test-unit/issues/154">GitHub#154</a>[Patch by naofumi-fujii]</li>
 </ul>
 
-<h3 id="section-84">感謝</h3>
+<h3 id="section-95">感謝</h3>
 
 <ul>
   <li>naofumi-fujii</li>
@@ -1183,14 +1452,14 @@ tty output.</p>
 
 <h2 id="version-3-2-5">3.2.5 - 2017-06-24</h2>
 
-<h3 id="section-85">改良</h3>
+<h3 id="section-96">改良</h3>
 
 <ul>
   <li>Supported <code>--enable-frozen-string-literal</code> <code>ruby</code> option.
 <a href="https://github.com/test-unit/test-unit/issues/149">GitHub#149</a>[Reported by Pat Allan]</li>
 </ul>
 
-<h3 id="section-86">感謝</h3>
+<h3 id="section-97">感謝</h3>
 
 <ul>
   <li>Pat Allan</li>
@@ -1198,7 +1467,7 @@ tty output.</p>
 
 <h2 id="version-3-2-4">3.2.4 - 2017-05-23</h2>
 
-<h3 id="section-87">改良</h3>
+<h3 id="section-98">改良</h3>
 
 <ul>
   <li>
@@ -1223,7 +1492,7 @@ tty output.</p>
   </li>
 </ul>
 
-<h3 id="section-88">修正</h3>
+<h3 id="section-99">修正</h3>
 
 <ul>
   <li>
@@ -1256,7 +1525,7 @@ location. <a href="https://github.com/test-unit/test-unit/issues/146">GitHub#146
   </li>
 </ul>
 
-<h3 id="section-89">感謝</h3>
+<h3 id="section-100">感謝</h3>
 
 <ul>
   <li>
@@ -1296,14 +1565,14 @@ location. <a href="https://github.com/test-unit/test-unit/issues/146">GitHub#146
 
 <h2 id="version-3-2-3">3.2.3 - 2016-11-25</h2>
 
-<h3 id="section-90">修正</h3>
+<h3 id="section-101">修正</h3>
 
 <ul>
   <li>Fixed a bug that <code>--order</code> isn’t applied.
 <a href="https://github.com/test-unit/test-unit/issues/129">GitHub#129</a>[Reported by Vít Ondruch]</li>
 </ul>
 
-<h3 id="section-91">感謝</h3>
+<h3 id="section-102">感謝</h3>
 
 <ul>
   <li>Vít Ondruch</li>
@@ -1311,7 +1580,7 @@ location. <a href="https://github.com/test-unit/test-unit/issues/146">GitHub#146
 
 <h2 id="version-3-2-2">3.2.2 - 2016-11-02</h2>
 
-<h3 id="section-92">改良</h3>
+<h3 id="section-103">改良</h3>
 
 <ul>
   <li>
@@ -1324,7 +1593,7 @@ location. <a href="https://github.com/test-unit/test-unit/issues/146">GitHub#146
   </li>
 </ul>
 
-<h3 id="section-93">修正</h3>
+<h3 id="section-104">修正</h3>
 
 <ul>
   <li>
@@ -1349,7 +1618,7 @@ fixtures are defined before any tests:</p>
   </li>
 </ul>
 
-<h3 id="section-94">感謝</h3>
+<h3 id="section-105">感謝</h3>
 
 <ul>
   <li>
@@ -1368,7 +1637,7 @@ fixtures are defined before any tests:</p>
 
 <h2 id="version-3-2-1">3.2.1 - 2016-07-19</h2>
 
-<h3 id="section-95">改良</h3>
+<h3 id="section-106">改良</h3>
 
 <ul>
   <li>
@@ -1383,7 +1652,7 @@ parameter.
   </li>
 </ul>
 
-<h3 id="section-96">感謝</h3>
+<h3 id="section-107">感謝</h3>
 
 <ul>
   <li>
@@ -1396,14 +1665,14 @@ parameter.
 
 <h2 id="version-3-2-0">3.2.0 - 2016-06-12</h2>
 
-<h3 id="section-97">改良</h3>
+<h3 id="section-108">改良</h3>
 
 <ul>
   <li>Supported rxvt family terminals as color available terminals.
 <a href="https://github.com/test-unit/test-unit/issues/121">GitHub#121</a>[Reported by Ippei Kishida]</li>
 </ul>
 
-<h3 id="section-98">感謝</h3>
+<h3 id="section-109">感謝</h3>
 
 <ul>
   <li>Ippei Kishida</li>
@@ -1411,7 +1680,7 @@ parameter.
 
 <h2 id="version-3-1-9">3.1.9 - 2016-05-20</h2>
 
-<h3 id="section-99">修正</h3>
+<h3 id="section-110">修正</h3>
 
 <ul>
   <li>
@@ -1423,7 +1692,7 @@ parameter.
   </li>
 </ul>
 
-<h3 id="section-100">感謝</h3>
+<h3 id="section-111">感謝</h3>
 
 <ul>
   <li>Kazuki Tsujimoto</li>
@@ -1431,7 +1700,7 @@ parameter.
 
 <h2 id="version-3-1-8">3.1.8 - 2016-03-19</h2>
 
-<h3 id="section-101">改良</h3>
+<h3 id="section-112">改良</h3>
 
 <ul>
   <li>Added <code>--stop-on-failure</code> command line option. With this option,
@@ -1441,7 +1710,7 @@ or an error is raised in one test.</li>
 
 <h2 id="version-3-1-7">3.1.7 - 2016-01-17</h2>
 
-<h3 id="section-102">修正</h3>
+<h3 id="section-113">修正</h3>
 
 <ul>
   <li>Added a missing require.</li>
@@ -1451,7 +1720,7 @@ or an error is raised in one test.</li>
 
 <p>Railsと一緒に使いやすくなったリリースです。</p>
 
-<h3 id="section-103">改良</h3>
+<h3 id="section-114">改良</h3>
 
 <ul>
   <li>Filtered backtrace of power_assert.
@@ -1498,7 +1767,7 @@ example, the following command line runs a test that is defined in
   </li>
 </ul>
 
-<h3 id="section-104">修正</h3>
+<h3 id="section-115">修正</h3>
 
 <ul>
   <li>Fixed a bug that test isn’t ran. The test has the same name as
@@ -1510,7 +1779,7 @@ data driven test that is defined in parent test case.
 
 <p>Rackと一緒に使いやすくなったリリースです。</p>
 
-<h3 id="section-105">改良</h3>
+<h3 id="section-116">改良</h3>
 
 <ul>
   <li>Renamed experimental top-level <code>run</code> method to <code>run_test</code> method
@@ -1518,7 +1787,7 @@ because <code>run</code> is conflicted with Rack.
 <a href="https://github.com/test-unit/test-unit/issues/32">GitHub#32</a>[GitHub:basecamp/pow#303] [Reported by Yevhen Viktorov]</li>
 </ul>
 
-<h3 id="section-106">感謝</h3>
+<h3 id="section-117">感謝</h3>
 
 <ul>
   <li>Yevhen Viktorov</li>
@@ -1528,7 +1797,7 @@ because <code>run</code> is conflicted with Rack.
 
 <p>微改良リリースです。</p>
 
-<h3 id="section-107">改良</h3>
+<h3 id="section-118">改良</h3>
 
 <ul>
   <li>Updated sample code. <a href="https://github.com/test-unit/test-unit/issues/109">GitHub#109</a>[Patch by takiy33]</li>
@@ -1541,7 +1810,7 @@ because <code>run</code> is conflicted with Rack.
 <a href="https://github.com/test-unit/test-unit/issues/113">GitHub#113</a>[Patch by NARUSE, Yui]</li>
 </ul>
 
-<h3 id="section-108">感謝</h3>
+<h3 id="section-119">感謝</h3>
 
 <ul>
   <li>takiy33</li>
@@ -1552,13 +1821,13 @@ because <code>run</code> is conflicted with Rack.
 
 <p>バグフィックスリリースです。</p>
 
-<h3 id="section-109">改良</h3>
+<h3 id="section-120">改良</h3>
 
 <ul>
   <li>Removed unused <code>TODO</code> file. <a href="https://github.com/test-unit/test-unit/issues/108">GitHub#108</a>[Patch by takiy33]</li>
 </ul>
 
-<h3 id="section-110">修正</h3>
+<h3 id="section-121">修正</h3>
 
 <ul>
   <li>
@@ -1577,7 +1846,7 @@ test script is specified as relative path. [Reported by TOMITA Masahiro]</p>
   </li>
 </ul>
 
-<h3 id="section-111">感謝</h3>
+<h3 id="section-122">感謝</h3>
 
 <ul>
   <li>takiy33</li>
@@ -1588,7 +1857,7 @@ test script is specified as relative path. [Reported by TOMITA Masahiro]</p>
 
 <p>It’s command line option improvements fix release.</p>
 
-<h3 id="section-112">改良</h3>
+<h3 id="section-123">改良</h3>
 
 <ul>
   <li><code>--location</code>: Made path match rule more strict.
@@ -1618,7 +1887,7 @@ and the specified patterns are used.
 [Suggested by kimura wataru]</li>
 </ul>
 
-<h3 id="section-113">感謝</h3>
+<h3 id="section-124">感謝</h3>
 
 <ul>
   <li>kimura wataru</li>
@@ -1628,7 +1897,7 @@ and the specified patterns are used.
 
 <p>バグフィックスリリースです。</p>
 
-<h3 id="section-114">修正</h3>
+<h3 id="section-125">修正</h3>
 
 <ul>
   <li>Fixed a bug that <code>--location</code> detects tests not only in sub test
@@ -1636,7 +1905,7 @@ case but also parent test case.
 <a href="https://github.com/test-unit/test-unit/issues/105">GitHub#105</a>[Reported by wanabe]</li>
 </ul>
 
-<h3 id="section-115">感謝</h3>
+<h3 id="section-126">感謝</h3>
 
 <ul>
   <li>wanabe</li>
@@ -1646,13 +1915,13 @@ case but also parent test case.
 
 <p>バグフィックスリリースです。</p>
 
-<h3 id="section-116">改良</h3>
+<h3 id="section-127">改良</h3>
 
 <ul>
   <li>[ui][console] Removed needless new line.</li>
 </ul>
 
-<h3 id="section-117">修正</h3>
+<h3 id="section-128">修正</h3>
 
 <ul>
   <li>Fixed a bug that priority mode can’t be used on Windows.
@@ -1670,7 +1939,7 @@ exception such as <code>Interrupt</code> is raised.
 <a href="https://github.com/test-unit/test-unit/issues/104">GitHub#104</a>[Reported by wanabe]</li>
 </ul>
 
-<h3 id="section-118">感謝</h3>
+<h3 id="section-129">感謝</h3>
 
 <ul>
   <li>Daniel Berger</li>
@@ -1685,7 +1954,7 @@ exception such as <code>Interrupt</code> is raised.
 
 <p>It’s a release that improves colors.</p>
 
-<h3 id="section-119">改良</h3>
+<h3 id="section-130">改良</h3>
 
 <ul>
   <li>Added a work around for Ruby 1.8. (Note: Ruby 1.8 isn’t
@@ -1697,7 +1966,7 @@ http://www.a-k-r.org/d/2014-12.html#a2014_12_27_1
 [Suggested by Tanaka Akira]</li>
 </ul>
 
-<h3 id="section-120">感謝</h3>
+<h3 id="section-131">感謝</h3>
 
 <ul>
   <li>Aaron Stone</li>
@@ -1709,7 +1978,7 @@ http://www.a-k-r.org/d/2014-12.html#a2014_12_27_1
 
 <p>It’s a release that supports Ruby 2.2.0 preview2.</p>
 
-<h3 id="section-121">改良</h3>
+<h3 id="section-132">改良</h3>
 
 <ul>
   <li>Added a link for YARD in README.
@@ -1720,7 +1989,7 @@ http://www.a-k-r.org/d/2014-12.html#a2014_12_27_1
 <code>assert_nothing_thrown</code>.</li>
 </ul>
 
-<h3 id="section-122">修正</h3>
+<h3 id="section-133">修正</h3>
 
 <ul>
   <li>Fixed a bug that error report is failed when source encoding and
@@ -1728,7 +1997,7 @@ locale encoding are different.
 <a href="https://github.com/test-unit/test-unit/issues/87">GitHub#87</a>[Reported by scivola]</li>
 </ul>
 
-<h3 id="section-123">感謝</h3>
+<h3 id="section-134">感謝</h3>
 
 <ul>
   <li>sunnyone</li>
@@ -1739,7 +2008,7 @@ locale encoding are different.
 
 <p>マイナーアップデートリリースです。</p>
 
-<h3 id="section-124">修正</h3>
+<h3 id="section-135">修正</h3>
 
 <ul>
   <li>Fixed a bug that teardown blocks aren’t called with sub class to
@@ -1747,7 +2016,7 @@ parent class order.
 <a href="https://github.com/test-unit/test-unit/issues/85">GitHub#85</a>[Reported by TOMITA Masahiro]</li>
 </ul>
 
-<h3 id="section-125">感謝</h3>
+<h3 id="section-136">感謝</h3>
 
 <ul>
   <li>TOMITA Masahiro</li>
@@ -1757,14 +2026,14 @@ parent class order.
 
 <p>マイナーアップデートリリースです。</p>
 
-<h3 id="section-126">改良</h3>
+<h3 id="section-137">改良</h3>
 
 <ul>
   <li>Improved code snippet location.
 <a href="https://github.com/test-unit/test-unit/issues/84">GitHub#84</a>[Patch by Yuki Kurihara]</li>
 </ul>
 
-<h3 id="section-127">感謝</h3>
+<h3 id="section-138">感謝</h3>
 
 <ul>
   <li>Yuki Kurihara</li>
@@ -1774,7 +2043,7 @@ parent class order.
 
 <p>マイナーアップデートリリースです。</p>
 
-<h3 id="section-128">修正</h3>
+<h3 id="section-139">修正</h3>
 
 <ul>
   <li>Fixed a bug that startup/shutdown of parent test case isn’t called
@@ -1782,7 +2051,7 @@ when the test case includes one or more modules.
 <a href="https://github.com/test-unit/test-unit/issues/83">GitHub#83</a>[Reported by Chadderton Odwazny]</li>
 </ul>
 
-<h3 id="section-129">感謝</h3>
+<h3 id="section-140">感謝</h3>
 
 <ul>
   <li>Chadderton Odwazny</li>
@@ -1792,7 +2061,7 @@ when the test case includes one or more modules.
 
 <p>マイナーアップデートリリースです。</p>
 
-<h3 id="section-130">改良</h3>
+<h3 id="section-141">改良</h3>
 
 <ul>
   <li>Stopped to remove JRuby and Rubinius internal backtrace entries from
@@ -1800,7 +2069,7 @@ backtrace on failure/error.
 <a href="https://github.com/test-unit/test-unit/issues/82">GitHub#82</a>[Patch by Charles Oliver Nutter]</li>
 </ul>
 
-<h3 id="section-131">感謝</h3>
+<h3 id="section-142">感謝</h3>
 
 <ul>
   <li>Charles Oliver Nutter</li>
@@ -1810,7 +2079,7 @@ backtrace on failure/error.
 
 <p>マイナーアップデートリリースです。</p>
 
-<h3 id="section-132">改良</h3>
+<h3 id="section-143">改良</h3>
 
 <ul>
   <li>Improved <code>Test::Unit::TestCase.test</code> performance.
@@ -1819,14 +2088,14 @@ backtrace on failure/error.
 [Sugested by Nobuyoshi Nakada]</li>
 </ul>
 
-<h3 id="section-133">修正</h3>
+<h3 id="section-144">修正</h3>
 
 <ul>
   <li>Fixed markup in document.
 <a href="https://github.com/test-unit/test-unit/issues/81">GitHub#81</a>[Patch by Masafumi Yokoyama]</li>
 </ul>
 
-<h3 id="section-134">感謝</h3>
+<h3 id="section-145">感謝</h3>
 
 <ul>
   <li>Masafumi Yokoyama</li>
@@ -1837,7 +2106,7 @@ backtrace on failure/error.
 
 <p>マイナーアップデートリリースです。</p>
 
-<h3 id="section-135">改良</h3>
+<h3 id="section-146">改良</h3>
 
 <ul>
   <li>Supported broken <code>==</code> implementation.
@@ -1851,14 +2120,14 @@ backtrace on failure/error.
 <a href="https://github.com/test-unit/test-unit/issues/78">GitHub#78</a>[Patch by Vít Ondruch]</li>
 </ul>
 
-<h3 id="section-136">修正</h3>
+<h3 id="section-147">修正</h3>
 
 <ul>
   <li>Removed needless executable bit from README file.
 <a href="https://github.com/test-unit/test-unit/issues/79">GitHub#79</a>[Patch by Vít Ondruch]</li>
 </ul>
 
-<h3 id="section-137">感謝</h3>
+<h3 id="section-148">感謝</h3>
 
 <ul>
   <li>Emily</li>
@@ -1870,7 +2139,7 @@ backtrace on failure/error.
 
 <p>マイナーアップデートリリースです。</p>
 
-<h3 id="section-138">改良</h3>
+<h3 id="section-149">改良</h3>
 
 <ul>
   <li>Improved Ruby 1.8.7 support. Note that we don’t support Ruby 1.8.7
@@ -1878,7 +2147,7 @@ actively. We just support if its support is painless.
 <a href="https://github.com/test-unit/test-unit/issues/71">GitHub#71</a>[Patch by estolfo]</li>
 </ul>
 
-<h3 id="section-139">感謝</h3>
+<h3 id="section-150">感謝</h3>
 
 <ul>
   <li>estolfo</li>
@@ -1888,7 +2157,7 @@ actively. We just support if its support is painless.
 
 <p>Power Assertをサポートしたリリースです！</p>
 
-<h3 id="section-140">改良</h3>
+<h3 id="section-151">改良</h3>
 
 <ul>
   <li>Improved Rubinius support. [Ryo Onodera]</li>
@@ -1930,7 +2199,7 @@ recommend using Power Assert for equality check assertion.
 [Kazuki Tsujimoto]</li>
 </ul>
 
-<h3 id="section-141">修正</h3>
+<h3 id="section-152">修正</h3>
 
 <ul>
   <li>Fixed a bug that test case defined by block has wrong location.
@@ -1940,7 +2209,7 @@ super-class are also collected.
 <a href="https://github.com/test-unit/test-unit/issues/62">GitHub#62</a><a href="https://github.com/test-unit/test-unit/issues/63">GitHub#63</a>[Patch by Karol Bucek]</li>
 </ul>
 
-<h3 id="section-142">感謝</h3>
+<h3 id="section-153">感謝</h3>
 
 <ul>
   <li>Ryo Onodera</li>
@@ -1956,7 +2225,7 @@ super-class are also collected.
 
 <p>It’s Ruby 2.0.0 supported release!</p>
 
-<h3 id="section-143">改良</h3>
+<h3 id="section-154">改良</h3>
 
 <ul>
   <li>Supported Ruby 2.0.0. <a href="https://github.com/test-unit/test-unit/issues/54">GitHub#54</a> [Reported by mtasaka]</li>
@@ -1964,7 +2233,7 @@ super-class are also collected.
 <a href="https://github.com/test-unit/test-unit/issues/55">GitHub#55</a> [Reported by Tom Miller]</li>
 </ul>
 
-<h3 id="section-144">修正</h3>
+<h3 id="section-155">修正</h3>
 
 <ul>
   <li>Fixed a typo in document.
@@ -1974,7 +2243,7 @@ as expected if expected value is negative value.
 [Ruby Bug #8317] [Reported by Nobuhiro IMAI]</li>
 </ul>
 
-<h3 id="section-145">感謝</h3>
+<h3 id="section-156">感謝</h3>
 
 <ul>
   <li>Baptiste Fontaine</li>
@@ -1987,7 +2256,7 @@ as expected if expected value is negative value.
 
 <p>バグフィックスリリースです。</p>
 
-<h3 id="section-146">改良</h3>
+<h3 id="section-157">改良</h3>
 
 <ul>
   <li>Added documents for data driven test functionality.</li>
@@ -1995,7 +2264,7 @@ as expected if expected value is negative value.
   <li>Support tag inspection on JRuby.</li>
 </ul>
 
-<h3 id="section-147">修正</h3>
+<h3 id="section-158">修正</h3>
 
 <ul>
   <li>Fixed a bug. It is too slow to filter tests when there are many
@@ -2004,7 +2273,7 @@ tests. <a href="https://github.com/test-unit/test-unit/issues/46">GitHub#46</a><
 [GitHub:#49] [Reported by Matthew Rudy Jacobs]</li>
 </ul>
 
-<h3 id="section-148">感謝</h3>
+<h3 id="section-159">感謝</h3>
 
 <ul>
   <li>Matthew Rudy Jacobs</li>
@@ -2014,7 +2283,7 @@ tests. <a href="https://github.com/test-unit/test-unit/issues/46">GitHub#46</a><
 
 <p>minitestとの互換製の改良とバグフィックスのリリースです。</p>
 
-<h3 id="section-149">改良</h3>
+<h3 id="section-160">改良</h3>
 
 <ul>
   <li>Supported diff in invalid encoding.</li>
@@ -2026,7 +2295,7 @@ If you are test-unit user, please don’t use them.
 [test-unit-users-en:00098] [Suggested by Piotr Nestorow]</li>
 </ul>
 
-<h3 id="section-150">修正</h3>
+<h3 id="section-161">修正</h3>
 
 <ul>
   <li>Allowed use of test for inheritance in ActionController::TestCase.
@@ -2040,7 +2309,7 @@ above “def test_name” or with Symbol specifying test_name.
 <a href="https://github.com/test-unit/test-unit/issues/45">GitHub#45</a> [Reported by Piotr Nestorow]</li>
 </ul>
 
-<h3 id="section-151">感謝</h3>
+<h3 id="section-162">感謝</h3>
 
 <ul>
   <li>Michael Grosser</li>
@@ -2053,7 +2322,7 @@ above “def test_name” or with Symbol specifying test_name.
 
 <p>とみたさん用に改良したリリースです。 <code>--location</code> はRSpecの <code>--line_number</code> と似た機能です。 <code>sub_test_case</code> はshoulda-contextとRSpecの <code>context</code> と似た機能です。</p>
 
-<h3 id="section-152">改良</h3>
+<h3 id="section-163">改良</h3>
 
 <ul>
   <li>Cleaned up tests.
@@ -2076,7 +2345,7 @@ The sub test case name isn’t limited Ruby’s constant name rule. You can
 specify the sub test case name in free form.</li>
 </ul>
 
-<h3 id="section-153">感謝</h3>
+<h3 id="section-164">感謝</h3>
 
 <ul>
   <li>Michael Grosser</li>
@@ -2088,7 +2357,7 @@ specify the sub test case name in free form.</li>
 
 <p>バグフィックスリリースです。</p>
 
-<h3 id="section-154">改良</h3>
+<h3 id="section-165">改良</h3>
 
 <ul>
   <li>Supported installing from GitHub.
@@ -2098,7 +2367,7 @@ specify the sub test case name in free form.</li>
   <li>[ui][console] Improved multiline falut message display.</li>
 </ul>
 
-<h3 id="section-155">修正</h3>
+<h3 id="section-166">修正</h3>
 
 <ul>
   <li>[ui][console] Fixed a bug that expected and actual values are
@@ -2110,7 +2379,7 @@ empty.
 [RubyForge#29595] [Reported by Jean-Denis Koeck]</li>
 </ul>
 
-<h3 id="section-156">感謝</h3>
+<h3 id="section-167">感謝</h3>
 
 <ul>
   <li>Michael Grosser</li>
@@ -2123,7 +2392,7 @@ empty.
 
 <p>バグフィックスリリースです。</p>
 
-<h3 id="section-157">修正</h3>
+<h3 id="section-168">修正</h3>
 
 <ul>
   <li>Fixed a backward incompatibility of <code>TestUnitMediator#run_suite</code>
@@ -2131,7 +2400,7 @@ introduced in 2.4.9.
 <a href="https://github.com/test-unit/test-unit/issues/28">GitHub#28</a> [Reported by Vladislav Rassokhin]</li>
 </ul>
 
-<h3 id="section-158">感謝</h3>
+<h3 id="section-169">感謝</h3>
 
 <ul>
   <li>Vladislav Rassokhinさん</li>
@@ -2141,7 +2410,7 @@ introduced in 2.4.9.
 
 <p>バグフィックスリリースです。</p>
 
-<h3 id="section-159">改良</h3>
+<h3 id="section-170">改良</h3>
 
 <ul>
   <li><code>Test::Unit.run?</code> -&gt;
@@ -2158,7 +2427,7 @@ available terminal.
 as 256 color supported terminal.</li>
 </ul>
 
-<h3 id="section-160">修正</h3>
+<h3 id="section-171">修正</h3>
 
 <ul>
   <li>Fixed a bug that <code>--workdir</code> doesn’t work.</li>
@@ -2169,7 +2438,7 @@ says.
 <a href="https://github.com/test-unit/test-unit/issues/25">GitHub#25</a> [Reported by Stephan Kulow]</li>
 </ul>
 
-<h3 id="section-161">感謝</h3>
+<h3 id="section-172">感謝</h3>
 
 <ul>
   <li>Bob Saveland</li>
@@ -2181,7 +2450,7 @@ says.
 
 <p>バグフィックスリリースです。</p>
 
-<h3 id="section-162">改良</h3>
+<h3 id="section-173">改良</h3>
 
 <ul>
   <li>Delayed at_exit registration until Test::Unit is used.
@@ -2190,7 +2459,7 @@ says.
 [GitHub:#22] [Reported by Cédric Boutillier]</li>
 </ul>
 
-<h3 id="section-163">修正</h3>
+<h3 id="section-174">修正</h3>
 
 <ul>
   <li>JRuby上でテスト失敗時のコード表示時に発生していたエラーを修正した。
@@ -2198,7 +2467,7 @@ says.
 [Jørgen P. Tjernøさんが報告][Junegunn Choiさんがパッチ提供]</li>
 </ul>
 
-<h3 id="section-164">感謝</h3>
+<h3 id="section-175">感謝</h3>
 
 <ul>
   <li>Jørgen P. Tjernø</li>
@@ -2210,7 +2479,7 @@ says.
 
 <p>失敗時のコード表示を改良したリリースです。</p>
 
-<h3 id="section-165">改良</h3>
+<h3 id="section-176">改良</h3>
 
 <ul>
   <li>失敗時だけでなくエラー時などでもコードの一部を表示するようにした。</li>
@@ -2220,7 +2489,7 @@ says.
 
 <p>TAPランナーサポートを分離したリリースです。</p>
 
-<h3 id="section-166">改良</h3>
+<h3 id="section-177">改良</h3>
 
 <ul>
   <li>Moved TAP runner to test-unit-runner-tap gem from test-unit gem.</li>
@@ -2231,7 +2500,7 @@ says.
 
 <p>失敗時のメッセージの読みやすさを改良したリリースです。</p>
 
-<h3 id="section-167">改良</h3>
+<h3 id="section-178">改良</h3>
 
 <ul>
   <li>失敗時に例外の内容を示すテキストから不必要な情報を削除した。これは例外の内容を読みやすくするためである。</li>
@@ -2242,7 +2511,7 @@ says.
 
 <p>Railsと一緒に使いやすくなったリリースです。</p>
 
-<h3 id="section-168">改良</h3>
+<h3 id="section-179">改良</h3>
 
 <ul>
   <li>[ui][console] Don’t break progress display when a test is failed.</li>
@@ -2255,7 +2524,7 @@ message in progress to improve visibility.</li>
   <li>Supported a block style setup/teardown/cleanup.</li>
 </ul>
 
-<h3 id="section-169">感謝</h3>
+<h3 id="section-180">感謝</h3>
 
 <ul>
   <li>Josh Kalderimis</li>
@@ -2264,7 +2533,7 @@ message in progress to improve visibility.</li>
 
 <h2 id="version-2-4-3">2.4.3 - 2011-12-11</h2>
 
-<h3 id="section-170">改良</h3>
+<h3 id="section-181">改良</h3>
 
 <ul>
   <li>自動テストランナー内で <code>ARGV</code> を変更しないようにしてSimpleCov連携を改良した。
@@ -2273,7 +2542,7 @@ message in progress to improve visibility.</li>
   <li>Improved JRuby integration by removing JRuby internal backtrace.</li>
 </ul>
 
-<h3 id="section-171">感謝</h3>
+<h3 id="section-182">感謝</h3>
 
 <ul>
   <li>Nikos Dimitrakopoulosさん</li>
@@ -2281,38 +2550,38 @@ message in progress to improve visibility.</li>
 
 <h2 id="version-2-4-2">2.4.2 - 2011-11-26</h2>
 
-<h3 id="section-172">改良</h3>
+<h3 id="section-183">改良</h3>
 
 <ul>
   <li><code>--name</code> がデータのラベルも比較するようになった。</li>
 </ul>
 
-<h2 id="section-173">2.4.1 - 2011-11-09</h2>
+<h2 id="section-184">2.4.1 - 2011-11-09</h2>
 
-<h3 id="section-174">改良</h3>
+<h3 id="section-185">改良</h3>
 
 <ul>
   <li>アサーションに指定するメッセージにAssertionMessageも使えるようにした。これはactionpack内のassert_selectで使われている。
 [David Heathさんが報告]</li>
 </ul>
 
-<h3 id="section-175">修正</h3>
+<h3 id="section-186">修正</h3>
 
 <ul>
   <li>Fixed test failure on LANG=C. #11 [Reported by boutil]</li>
   <li>Suppress warnings on Ruby 1.9.2.</li>
 </ul>
 
-<h3 id="section-176">感謝</h3>
+<h3 id="section-187">感謝</h3>
 
 <ul>
   <li>boutil</li>
   <li>David Heath</li>
 </ul>
 
-<h2 id="section-177">2.4.0 - 2011-09-18</h2>
+<h2 id="section-188">2.4.0 - 2011-09-18</h2>
 
-<h3 id="section-178">改良</h3>
+<h3 id="section-189">改良</h3>
 
 <ul>
   <li>Supported Travis CI. #5 [Suggested by James Mead]</li>
@@ -2323,7 +2592,7 @@ message in progress to improve visibility.</li>
   <li>[ui][console] Supported 256 colors.</li>
 </ul>
 
-<h3 id="section-179">修正</h3>
+<h3 id="section-190">修正</h3>
 
 <ul>
   <li>Added missing fixture file. #7 [Reported by grafi-tt]</li>
@@ -2333,7 +2602,7 @@ message in progress to improve visibility.</li>
 [Reported by Marc Seeger (Acquia)]</li>
 </ul>
 
-<h3 id="section-180">感謝</h3>
+<h3 id="section-191">感謝</h3>
 
 <ul>
   <li>James Mead</li>
@@ -2341,17 +2610,17 @@ message in progress to improve visibility.</li>
   <li>Marc Seeger (Acquia)</li>
 </ul>
 
-<h2 id="section-181">2.3.2 - 2011-08-15</h2>
+<h2 id="section-192">2.3.2 - 2011-08-15</h2>
 
 <p>バグフィックスリリース。</p>
 
-<h3 id="section-182">改良</h3>
+<h3 id="section-193">改良</h3>
 
 <ul>
   <li>[ui][console] 読み易くするために改行を追加。</li>
 </ul>
 
-<h3 id="section-183">修正</h3>
+<h3 id="section-194">修正</h3>
 
 <ul>
   <li>[ui][console] Worked –verbose again.</li>
@@ -2359,7 +2628,7 @@ message in progress to improve visibility.</li>
 [James Meadさんが報告]</li>
 </ul>
 
-<h3 id="section-184">感謝</h3>
+<h3 id="section-195">感謝</h3>
 
 <ul>
   <li>James Meadさん</li>
@@ -2369,7 +2638,7 @@ message in progress to improve visibility.</li>
 
 <p>Output improvement release!</p>
 
-<h3 id="section-185">改良</h3>
+<h3 id="section-196">改良</h3>
 
 <ul>
   <li>[ui][console] Outputs omissions and notifications in short.</li>
@@ -2383,7 +2652,7 @@ message in progress to improve visibility.</li>
 fault details when a fault is occurred.</li>
 </ul>
 
-<h3 id="section-186">修正</h3>
+<h3 id="section-197">修正</h3>
 
 <ul>
   <li>[pull request #1] Fixed a problem that load collector
@@ -2393,7 +2662,7 @@ override by declarative style test definition.
 [Reported by Jeremy Stephens]</li>
 </ul>
 
-<h3 id="section-187">感謝</h3>
+<h3 id="section-198">感謝</h3>
 
 <ul>
   <li>grafi-tt</li>
@@ -2401,7 +2670,7 @@ override by declarative style test definition.
   <li>Hans de Graaff</li>
 </ul>
 
-<h2 id="section-188">2.3.0 / 2011-04-17</h2>
+<h2 id="section-199">2.3.0 / 2011-04-17</h2>
 
 <ul>
   <li>13 enhancements
@@ -2431,7 +2700,7 @@ override by declarative style test definition.
   </li>
 </ul>
 
-<h2 id="section-189">2.2.0 / 2011-02-14</h2>
+<h2 id="section-200">2.2.0 / 2011-02-14</h2>
 
 <ul>
   <li>22 enhancements
@@ -2480,7 +2749,7 @@ override by declarative style test definition.
   </li>
 </ul>
 
-<h2 id="section-190">2.1.2 / 2010-11-25</h2>
+<h2 id="section-201">2.1.2 / 2010-11-25</h2>
 
 <ul>
   <li>1 enhancement
@@ -2490,7 +2759,7 @@ override by declarative style test definition.
   </li>
 </ul>
 
-<h2 id="section-191">2.1.1 / 2010-07-29</h2>
+<h2 id="section-202">2.1.1 / 2010-07-29</h2>
 
 <ul>
   <li>1 bug fix
@@ -2522,7 +2791,7 @@ override by declarative style test definition.
   </li>
 </ul>
 
-<h2 id="section-192">2.0.8 / 2010-06-02</h2>
+<h2 id="section-203">2.0.8 / 2010-06-02</h2>
 
 <ul>
   <li>5 major enchancements
@@ -2557,7 +2826,7 @@ error for long test name (&gt;= 61).</li>
   </li>
 </ul>
 
-<h2 id="section-193">2.0.7 / 2010-03-09</h2>
+<h2 id="section-204">2.0.7 / 2010-03-09</h2>
 
 <ul>
   <li>4 major enhancements
@@ -2596,7 +2865,7 @@ mode users. [Suggested by David MARCHALAND]</li>
   </li>
 </ul>
 
-<h2 id="section-194">2.0.6 / 2010-01-09</h2>
+<h2 id="section-205">2.0.6 / 2010-01-09</h2>
 
 <ul>
   <li>3 major enhancements
@@ -2633,7 +2902,7 @@ TEST_UNIT_MAX_DIFF_TARGET_STRING_SIZE environment variable.</li>
   </li>
 </ul>
 
-<h2 id="section-195">2.0.5 / 2009-10-18</h2>
+<h2 id="section-206">2.0.5 / 2009-10-18</h2>
 
 <ul>
   <li>1 bug fixes
@@ -2648,7 +2917,7 @@ TEST_UNIT_MAX_DIFF_TARGET_STRING_SIZE environment variable.</li>
   </li>
 </ul>
 
-<h2 id="section-196">2.0.4 / 2009-10-17</h2>
+<h2 id="section-207">2.0.4 / 2009-10-17</h2>
 
 <ul>
   <li>4 major enhancements
@@ -2681,7 +2950,7 @@ DelegateClass subclasses [Mike Pomraning]</li>
   </li>
 </ul>
 
-<h2 id="section-197">2.0.3 / 2009-07-19</h2>
+<h2 id="section-208">2.0.3 / 2009-07-19</h2>
 
 <ul>
   <li>6 major enhancements
@@ -2718,7 +2987,7 @@ DelegateClass subclasses [Mike Pomraning]</li>
   </li>
 </ul>
 
-<h2 id="section-198">2.0.2 / 2008-12-21</h2>
+<h2 id="section-209">2.0.2 / 2008-12-21</h2>
 
 <ul>
   <li>
@@ -2749,7 +3018,7 @@ DelegateClass subclasses [Mike Pomraning]</li>
   </li>
 </ul>
 
-<h2 id="section-199">2.0.1 / 2008-11-09</h2>
+<h2 id="section-210">2.0.1 / 2008-11-09</h2>
 
 <ul>
   <li>
@@ -2788,7 +3057,7 @@ exception is raised. [#22602] [Daniel Berger]</li>
   </li>
 </ul>
 
-<h2 id="section-200">2.0.0 / 2008-06-18</h2>
+<h2 id="section-211">2.0.0 / 2008-06-18</h2>
 
 <ul>
   <li>
@@ -2824,7 +3093,7 @@ exception is raised. [#22602] [Daniel Berger]</li>
   </li>
 </ul>
 
-<h2 id="section-201">1.2.3 / 2008-02-25</h2>
+<h2 id="section-212">1.2.3 / 2008-02-25</h2>
 
 <ul>
   <li>
@@ -2838,7 +3107,7 @@ exception is raised. [#22602] [Daniel Berger]</li>
 </div></div>
 
       <div id="footer">
-  Generated on Tue Dec 23 21:28:49 2025 by
+  Generated on Wed Dec 23 21:58:01 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.1.2).
 </div>

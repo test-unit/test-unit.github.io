@@ -114,7 +114,7 @@
   <dl>
     <dt>Defined in:</dt>
     <dd>lib/test/unit/assertions.rb<span class="defines">,<br />
-  lib/test/unit/assertions.rb,<br /> lib/test/unit/assertions.rb,<br /> lib/test/unit/assertions.rb</span>
+  lib/test/unit/assertions.rb,<br /> lib/test/unit/assertions.rb,<br /> lib/test/unit/assertions.rb,<br /> lib/test/unit/assertions.rb</span>
 </dd>
   </dl>
   
@@ -184,6 +184,29 @@ failure.</li>
     </h2>
 
     <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#on_ractor_start-class_method" title="on_ractor_start (class method)">.<strong>on_ractor_start</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
       
         <li class="public ">
   <span class="summary_signature">
@@ -1147,6 +1170,29 @@ failure.</li>
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#assert_output-instance_method" title="#assert_output (instance method)">#<strong>assert_output</strong>(stdout = nil, stderr = nil) { ... } &#x21d2; void </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Asserts that the block writes the expected output to <code>$stdout</code> and <code>$stderr</code>.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#assert_path_exist-instance_method" title="#assert_path_exist (instance method)">#<strong>assert_path_exist</strong>(path, message = nil)  &#x21d2; Object </a>
     
 
@@ -1379,6 +1425,29 @@ failure.</li>
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#assert_silent-instance_method" title="#assert_silent (instance method)">#<strong>assert_silent</strong> { ... } &#x21d2; void </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Asserts that the block writes nothing to <code>$stdout</code> and <code>$stderr</code>.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#assert_throw-instance_method" title="#assert_throw (instance method)">#<strong>assert_throw</strong>(expected_object, message = nil, &amp;proc)  &#x21d2; Object </a>
     
 
@@ -1503,7 +1572,37 @@ failure.</li>
 
     
       <div class="method_details first">
-  <h3 class="signature first" id="use_pp=-class_method">
+  <h3 class="signature first" id="on_ractor_start-class_method">
+  
+    .<strong>on_ractor_start</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+41
+42
+43</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/assertions.rb', line 41</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_on_ractor_start'>on_ractor_start</span>
+  <span class='const'>Ractor</span><span class='period'>.</span><span class='id identifier rubyid_make_shareable'>make_shareable</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Assertions/AssertionMessage.html" title="Test::Unit::Assertions::AssertionMessage (class)">AssertionMessage</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Assertions/AssertionMessage/Inspector.html" title="Test::Unit::Assertions::AssertionMessage::Inspector (class)">Inspector</a></span></span><span class='period'>.</span><span class='id identifier rubyid_inspector_classes'><span class='object_link'><a href="Assertions/AssertionMessage/Inspector.html#inspector_classes-class_method" title="Test::Unit::Assertions::AssertionMessage::Inspector.inspector_classes (method)">inspector_classes</a></span></span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="use_pp=-class_method">
   
     .<strong>use_pp=</strong>(value)  &#x21d2; <tt>Object</tt> 
   
@@ -5078,6 +5177,167 @@ in the block.</p>
 </div>
     
       <div class="method_details ">
+  <h3 class="signature " id="assert_output-instance_method">
+  
+    #<strong>assert_output</strong>(stdout = nil, stderr = nil) { ... } &#x21d2; <tt>void</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p class="note returns_void">This method returns an undefined value.</p><p>Asserts that the block writes the expected output to
+<code>$stdout</code> and <code>$stderr</code>. This is for Minitest compatibility.</p>
+
+<p>Each expected output is checked by its type:</p>
+
+<ul>
+  <li><code>nil</code>: It’s not checked.</li>
+  <li><code>Regexp</code>: It must match the output.</li>
+  <li>Others: It must be equal to the output. Use <code>""</code> to assert
+no output.</li>
+</ul>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <h4 class="tag_title">Examples:</h4>
+    
+      
+        <h5 class="example_title"><div class='inline'><p>Pass patterns</p>
+</div></h5>
+      
+      <pre class="example code"><code><span class='id identifier rubyid_assert_output'>assert_output</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Hello\n</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='lbrace'>{</span><span class='id identifier rubyid_puts'>puts</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Hello</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='rbrace'>}</span>         <span class='comment'># =&gt; pass
+</span><span class='id identifier rubyid_assert_output'>assert_output</span><span class='lparen'>(</span><span class='tstring'><span class='regexp_beg'>/</span><span class='tstring_content'>ell</span><span class='regexp_end'>/</span></span><span class='rparen'>)</span> <span class='lbrace'>{</span><span class='id identifier rubyid_puts'>puts</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Hello</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='rbrace'>}</span>             <span class='comment'># =&gt; pass
+</span><span class='id identifier rubyid_assert_output'>assert_output</span><span class='lparen'>(</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Error\n</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='lbrace'>{</span><span class='id identifier rubyid_warn'>warn</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Error</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='rbrace'>}</span>    <span class='comment'># =&gt; pass
+</span><span class='id identifier rubyid_assert_output'>assert_output</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='lbrace'>{</span><span class='rbrace'>}</span>                         <span class='comment'># =&gt; pass</span></code></pre>
+    
+      
+        <h5 class="example_title"><div class='inline'><p>Failure patterns</p>
+</div></h5>
+      
+      <pre class="example code"><code><span class='id identifier rubyid_assert_output'>assert_output</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Hell</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='lbrace'>{</span><span class='id identifier rubyid_puts'>puts</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Hello</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='rbrace'>}</span>            <span class='comment'># =&gt; failure
+</span><span class='id identifier rubyid_assert_output'>assert_output</span><span class='lparen'>(</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='lbrace'>{</span><span class='id identifier rubyid_warn'>warn</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Error</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='rbrace'>}</span>           <span class='comment'># =&gt; failure</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>stdout</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>Regexp</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>The expected output to
+<code>$stdout</code>.</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>stderr</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>Regexp</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>The expected output to
+<code>$stderr</code>.</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'></span>
+      
+      
+      
+        
+        <div class='inline'><p>[] The block that writes output.</p>
+</div>
+      
+    </li>
+  
+</ul>
+<p class="tag_title">Since:</p>
+<ul class="since">
+  
+    <li>
+      
+      
+      
+      
+        
+        <div class='inline'><p>3.7.9</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+1929
+1930
+1931
+1932
+1933
+1934
+1935
+1936
+1937
+1938
+1939
+1940</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/assertions.rb', line 1929</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_assert_output'>assert_output</span><span class='lparen'>(</span><span class='id identifier rubyid_stdout'>stdout</span><span class='op'>=</span><span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_stderr'>stderr</span><span class='op'>=</span><span class='kw'>nil</span><span class='rparen'>)</span>
+  <span class='kw'>unless</span> <span class='id identifier rubyid_block_given?'>block_given?</span>
+    <span class='id identifier rubyid_flunk'>flunk</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>assert_output requires a block to capture output.</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
+  <span class='id identifier rubyid__wrap_assertion'>_wrap_assertion</span> <span class='kw'>do</span>
+    <span class='id identifier rubyid_actual_stdout'>actual_stdout</span><span class='comma'>,</span> <span class='id identifier rubyid_actual_stderr'>actual_stderr</span> <span class='op'>=</span> <span class='id identifier rubyid_capture_output'>capture_output</span> <span class='kw'>do</span>
+      <span class='kw'>yield</span>
+    <span class='kw'>end</span>
+    <span class='id identifier rubyid__assert_captured_output'>_assert_captured_output</span><span class='lparen'>(</span><span class='id identifier rubyid_stderr'>stderr</span><span class='comma'>,</span> <span class='id identifier rubyid_actual_stderr'>actual_stderr</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>In stderr</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+    <span class='id identifier rubyid__assert_captured_output'>_assert_captured_output</span><span class='lparen'>(</span><span class='id identifier rubyid_stdout'>stdout</span><span class='comma'>,</span> <span class='id identifier rubyid_actual_stdout'>actual_stdout</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>In stdout</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
   <h3 class="signature " id="assert_path_exist-instance_method">
   
     #<strong>assert_path_exist</strong>(path, message = nil)  &#x21d2; <tt>Object</tt> 
@@ -5966,6 +6226,89 @@ with id &lt;?&gt;.
 </div>
     
       <div class="method_details ">
+  <h3 class="signature " id="assert_silent-instance_method">
+  
+    #<strong>assert_silent</strong> { ... } &#x21d2; <tt>void</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p class="note returns_void">This method returns an undefined value.</p><p>Asserts that the block writes nothing to <code>$stdout</code> and
+<code>$stderr</code>. This is the same as <code>assert_output("", "")</code>. This
+is for Minitest compatibility.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <h4 class="tag_title">Examples:</h4>
+    
+      
+      <pre class="example code"><code><span class='id identifier rubyid_assert_silent'>assert_silent</span> <span class='lbrace'>{</span><span class='rbrace'>}</span>                                 <span class='comment'># =&gt; pass
+</span><span class='id identifier rubyid_assert_silent'>assert_silent</span> <span class='lbrace'>{</span><span class='id identifier rubyid_puts'>puts</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Hello</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='rbrace'>}</span>                    <span class='comment'># =&gt; failure</span></code></pre>
+    
+  </div>
+
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'></span>
+      
+      
+      
+        
+        <div class='inline'><p>[] The block that should write nothing.</p>
+</div>
+      
+    </li>
+  
+</ul>
+<p class="tag_title">Since:</p>
+<ul class="since">
+  
+    <li>
+      
+      
+      
+      
+        
+        <div class='inline'><p>3.7.9</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+1954
+1955
+1956</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/assertions.rb', line 1954</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_assert_silent'>assert_silent</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_assert_output'>assert_output</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
   <h3 class="signature " id="assert_throw-instance_method">
   
     #<strong>assert_throw</strong>(expected_object, message = nil, &amp;proc)  &#x21d2; <tt>Object</tt> 
@@ -6379,7 +6722,7 @@ the template.</p>
 </div>
 
       <div id="footer">
-  Generated on Tue Dec 23 21:28:49 2025 by
+  Generated on Wed Dec 23 21:58:02 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.1.2).
 </div>

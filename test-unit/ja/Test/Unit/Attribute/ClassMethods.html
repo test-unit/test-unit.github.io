@@ -308,6 +308,29 @@
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#find_parent_test_case-instance_method" title="#find_parent_test_case (instance method)">#<strong>find_parent_test_case</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>:nodoc:.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#method_added-instance_method" title="#method_added (instance method)">#<strong>method_added</strong>(name)  &#x21d2; Object </a>
     
 
@@ -1034,6 +1057,54 @@
 </div>
     
       <div class="method_details ">
+  <h3 class="signature " id="find_parent_test_case-instance_method">
+  
+    #<strong>find_parent_test_case</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>:nodoc:</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+202
+203
+204
+205
+206
+207
+208</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/attribute.rb', line 202</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_find_parent_test_case'>find_parent_test_case</span> <span class='comment'># :nodoc:
+</span>  <span class='ivar'>@cached_parent_test_case</span> <span class='op'>||=</span> <span class='id identifier rubyid_ancestors'>ancestors</span><span class='period'>.</span><span class='id identifier rubyid_find'>find</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_ancestor'>ancestor</span><span class='op'>|</span>
+    <span class='id identifier rubyid_ancestor'>ancestor</span> <span class='op'>!=</span> <span class='kw'>self</span> <span class='kw'>and</span>
+      <span class='id identifier rubyid_ancestor'>ancestor</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Class</span><span class='rparen'>)</span> <span class='kw'>and</span>
+      <span class='id identifier rubyid_ancestor'>ancestor</span> <span class='op'>&lt;</span> <span class='const'><span class='object_link'><a href="../../../Test.html" title="Test (module)">Test</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="../../Unit.html" title="Test::Unit (module)">Unit</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="../Attribute.html" title="Test::Unit::Attribute (module)">Attribute</a></span></span>
+  <span class='kw'>end</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
   <h3 class="signature " id="method_added-instance_method">
   
     #<strong>method_added</strong>(name)  &#x21d2; <tt>Object</tt> 
@@ -1178,7 +1249,7 @@
 </div>
 
       <div id="footer">
-  Generated on Tue Dec 23 21:28:49 2025 by
+  Generated on Wed Dec 23 21:58:01 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.1.2).
 </div>
