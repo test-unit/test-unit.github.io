@@ -114,7 +114,7 @@
   <dl>
     <dt>Defined in:</dt>
     <dd>lib/test/unit/error.rb<span class="defines">,<br />
-  lib/test/unit/error.rb</span>
+  lib/test/unit/error.rb,<br /> lib/test/unit/error.rb</span>
 </dd>
   </dl>
   
@@ -132,12 +132,12 @@
         <dt id="NOT_PASS_THROUGH_EXCEPTIONS-constant" class="">NOT_PASS_THROUGH_EXCEPTIONS =
           
         </dt>
-        <dd><pre class="code"><span class='lbracket'>[</span><span class='rbracket'>]</span></pre></dd>
+        <dd><pre class="code"><span class='lbracket'>[</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span></pre></dd>
       
         <dt id="NOT_PASS_THROUGH_EXCEPTION_NAMES-constant" class="">NOT_PASS_THROUGH_EXCEPTION_NAMES =
           
         </dt>
-        <dd><pre class="code"><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Timeout::Error</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span></pre></dd>
+        <dd><pre class="code"><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Timeout::Error</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span></pre></dd>
       
         <dt id="PASS_THROUGH_EXCEPTIONS-constant" class="">PASS_THROUGH_EXCEPTIONS =
           
@@ -147,12 +147,12 @@
   <span class='const'>SignalException</span><span class='comma'>,</span>
   <span class='const'>Interrupt</span><span class='comma'>,</span>
   <span class='const'>SystemExit</span><span class='comma'>,</span>
-<span class='rbracket'>]</span></pre></dd>
+<span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span></pre></dd>
       
         <dt id="PASS_THROUGH_EXCEPTION_NAMES-constant" class="">PASS_THROUGH_EXCEPTION_NAMES =
           
         </dt>
-        <dd><pre class="code"><span class='lbracket'>[</span><span class='rbracket'>]</span></pre></dd>
+        <dd><pre class="code"><span class='lbracket'>[</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span></pre></dd>
       
     </dl>
   
@@ -163,12 +163,106 @@
 
 
 
+  
+    <h2>
+      Instance Method Summary
+      <small><a href="#" class="summary_toggle">collapse</a></small>
+    </h2>
 
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#error%3F-instance_method" title="#error? (instance method)">#<strong>error?</strong>  &#x21d2; Boolean </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns whether an error occurred in the test.</p>
+</div></span>
+  
+</li>
+
+      
+    </ul>
+  
+
+
+
+  <div id="instance_method_details" class="method_details_list">
+    <h2>Instance Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="error?-instance_method">
+  
+    #<strong>error?</strong>  &#x21d2; <tt>Boolean</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns whether an error occurred in the test. This is for
+Minitest compatibility.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+94
+95
+96</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/error.rb', line 94</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_error?'>error?</span>
+  <span class='ivar'>@internal_data</span><span class='period'>.</span><span class='id identifier rubyid_errored?'>errored?</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
 
 </div>
 
       <div id="footer">
-  Generated on Tue Dec 23 21:28:49 2025 by
+  Generated on Wed Dec 23 21:58:01 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.1.2).
 </div>

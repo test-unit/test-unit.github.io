@@ -113,7 +113,9 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/test/unit/util/output.rb</dd>
+    <dd>lib/test/unit/util/output.rb<span class="defines">,<br />
+  lib/test/unit/util/output.rb</span>
+</dd>
   </dl>
   
 </div>
@@ -139,6 +141,8 @@
       <a href="#capture_output-instance_method" title="#capture_output (instance method)">#<strong>capture_output</strong>  &#x21d2; Object </a>
     
 
+    
+      (also: #capture_io)
     
   </span>
   
@@ -172,12 +176,22 @@
   
 
   
+    <span class="aliases">Also known as:
+    <span class="names"><span id='capture_io-instance_method'>capture_io</span></span>
+    </span>
+  
 
   
 </h3><div class="docstring">
   <div class="discussion">
     <p>Returns output for standard output and standard
 error as string.</p>
+
+<p>Calls from multiple threads are serialized. Note that
+output written by other threads while the block is
+running is also captured. Don’t call #capture_output in
+another thread or fiber while the block is running. It
+blocks or raises ThreadError.</p>
 
 <p>Example:</p>
 
@@ -241,7 +255,7 @@ error as string.</p>
 </div>
 
       <div id="footer">
-  Generated on Tue Dec 23 21:28:49 2025 by
+  Generated on Wed Dec 23 21:58:02 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.1.2).
 </div>

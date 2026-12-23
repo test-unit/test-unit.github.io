@@ -130,7 +130,7 @@
   <dl>
     <dt>Defined in:</dt>
     <dd>lib/test/unit/testcase.rb<span class="defines">,<br />
-  lib/test/unit/testcase.rb</span>
+  lib/test/unit/testcase.rb,<br /> lib/test/unit/testcase.rb</span>
 </dd>
   </dl>
   
@@ -254,7 +254,7 @@ end
 
 </div>
         </dt>
-        <dd><pre class="code"><span class='id identifier rubyid_name'>name</span> <span class='op'>+</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>::STARTED</span><span class='tstring_end'>&quot;</span></span></pre></dd>
+        <dd><pre class="code"><span class='lparen'>(</span><span class='id identifier rubyid_name'>name</span> <span class='op'>+</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>::STARTED</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span></pre></dd>
       
         <dt id="FINISHED-constant" class="">FINISHED =
           <div class="docstring">
@@ -269,7 +269,7 @@ end
 
 </div>
         </dt>
-        <dd><pre class="code"><span class='id identifier rubyid_name'>name</span> <span class='op'>+</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>::FINISHED</span><span class='tstring_end'>&quot;</span></span></pre></dd>
+        <dd><pre class="code"><span class='lparen'>(</span><span class='id identifier rubyid_name'>name</span> <span class='op'>+</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>::FINISHED</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span></pre></dd>
       
         <dt id="STARTED_OBJECT-constant" class="">STARTED_OBJECT =
           <div class="docstring">
@@ -284,7 +284,7 @@ end
 
 </div>
         </dt>
-        <dd><pre class="code"><span class='id identifier rubyid_name'>name</span> <span class='op'>+</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>::STARTED::OBJECT</span><span class='tstring_end'>&quot;</span></span></pre></dd>
+        <dd><pre class="code"><span class='lparen'>(</span><span class='id identifier rubyid_name'>name</span> <span class='op'>+</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>::STARTED::OBJECT</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span></pre></dd>
       
         <dt id="FINISHED_OBJECT-constant" class="">FINISHED_OBJECT =
           <div class="docstring">
@@ -299,7 +299,7 @@ end
 
 </div>
         </dt>
-        <dd><pre class="code"><span class='id identifier rubyid_name'>name</span> <span class='op'>+</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>::FINISHED::OBJECT</span><span class='tstring_end'>&quot;</span></span></pre></dd>
+        <dd><pre class="code"><span class='lparen'>(</span><span class='id identifier rubyid_name'>name</span> <span class='op'>+</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>::FINISHED::OBJECT</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span></pre></dd>
       
         <dt id="DESCENDANTS-constant" class="">DESCENDANTS =
           <div class="docstring">
@@ -329,7 +329,7 @@ end
 
 </div>
         </dt>
-        <dd><pre class="code"><span class='lbracket'>[</span><span class='symbol'>:alphabetic</span><span class='comma'>,</span> <span class='symbol'>:random</span><span class='comma'>,</span> <span class='symbol'>:defined</span><span class='rbracket'>]</span></pre></dd>
+        <dd><pre class="code"><span class='lbracket'>[</span><span class='symbol'>:alphabetic</span><span class='comma'>,</span> <span class='symbol'>:random</span><span class='comma'>,</span> <span class='symbol'>:defined</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_freeze'>freeze</span></pre></dd>
       
         <dt id="added_method_names-classvariable" class="">@@added_method_names =
           
@@ -544,6 +544,75 @@ end
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#notify_no_assertions=-class_method" title="notify_no_assertions= (class method)">.<strong>notify_no_assertions=</strong>(boolean)  &#x21d2; void </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Sets whether tests without assertions are notified.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#notify_no_assertions%3F-class_method" title="notify_no_assertions? (class method)">.<strong>notify_no_assertions?</strong>  &#x21d2; Boolean </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Indicates whether tests without assertions are notified.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#on_ractor_start-class_method" title="on_ractor_start (class method)">.<strong>on_ractor_start</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#parallel_safe%3F-class_method" title="parallel_safe? (class method)">.<strong>parallel_safe?</strong>  &#x21d2; Boolean </a>
     
 
@@ -705,7 +774,30 @@ end
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#test_defined%3F-class_method" title="test_defined? (class method)">.<strong>test_defined?</strong>(query)  &#x21d2; Boolean </a>
+      <a href="#test_case%3F-class_method" title="test_case? (class method)">.<strong>test_case?</strong>  &#x21d2; Boolean </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#test_defined%3F-class_method" title="test_defined? (class method)">.<strong>test_defined?</strong>(query)  &#x21d2; Object </a>
     
 
     
@@ -766,6 +858,29 @@ end
 
   
     <span class="summary_desc"><div class='inline'><p>Sets the current test order.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#test_suite%3F-class_method" title="test_suite? (class method)">.<strong>test_suite?</strong>  &#x21d2; Boolean </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
 </div></span>
   
 </li>
@@ -867,6 +982,52 @@ end
 
   
     <span class="summary_desc"><div class='inline'><p>Notify that the test is passed.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#assertions-instance_method" title="#assertions (instance method)">#<strong>assertions</strong>  &#x21d2; Integer </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns the number of assertions in this test.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#assertions=-instance_method" title="#assertions= (instance method)">#<strong>assertions=</strong>(n_assertions)  &#x21d2; void </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Sets the number of assertions in this test.</p>
 </div></span>
   
 </li>
@@ -1222,7 +1383,7 @@ end
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#run-instance_method" title="#run (instance method)">#<strong>run</strong>(worker_context)  &#x21d2; Object </a>
+      <a href="#run-instance_method" title="#run (instance method)">#<strong>run</strong>(worker_context) {|FINISHED_OBJECT, _self| ... } &#x21d2; Object </a>
     
 
     
@@ -1461,7 +1622,7 @@ end
   
   
   <h3 class="inherited">Methods included from <span class='object_link'><a href="Assertions.html" title="Test::Unit::Assertions (module)">Assertions</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="Assertions.html#assert-instance_method" title="Test::Unit::Assertions#assert (method)">#assert</a></span>, <span class='object_link'><a href="Assertions.html#assert_alias_method-instance_method" title="Test::Unit::Assertions#assert_alias_method (method)">#assert_alias_method</a></span>, <span class='object_link'><a href="Assertions.html#assert_all-instance_method" title="Test::Unit::Assertions#assert_all (method)">#assert_all</a></span>, <span class='object_link'><a href="Assertions.html#assert_block-instance_method" title="Test::Unit::Assertions#assert_block (method)">#assert_block</a></span>, <span class='object_link'><a href="Assertions.html#assert_boolean-instance_method" title="Test::Unit::Assertions#assert_boolean (method)">#assert_boolean</a></span>, <span class='object_link'><a href="Assertions.html#assert_compare-instance_method" title="Test::Unit::Assertions#assert_compare (method)">#assert_compare</a></span>, <span class='object_link'><a href="Assertions.html#assert_const_defined-instance_method" title="Test::Unit::Assertions#assert_const_defined (method)">#assert_const_defined</a></span>, <span class='object_link'><a href="Assertions.html#assert_empty-instance_method" title="Test::Unit::Assertions#assert_empty (method)">#assert_empty</a></span>, <span class='object_link'><a href="Assertions.html#assert_equal-instance_method" title="Test::Unit::Assertions#assert_equal (method)">#assert_equal</a></span>, <span class='object_link'><a href="Assertions.html#assert_fail_assertion-instance_method" title="Test::Unit::Assertions#assert_fail_assertion (method)">#assert_fail_assertion</a></span>, <span class='object_link'><a href="Assertions.html#assert_false-instance_method" title="Test::Unit::Assertions#assert_false (method)">#assert_false</a></span>, <span class='object_link'><a href="Assertions.html#assert_in_delta-instance_method" title="Test::Unit::Assertions#assert_in_delta (method)">#assert_in_delta</a></span>, <span class='object_link'><a href="Assertions.html#assert_in_epsilon-instance_method" title="Test::Unit::Assertions#assert_in_epsilon (method)">#assert_in_epsilon</a></span>, <span class='object_link'><a href="Assertions.html#assert_include-instance_method" title="Test::Unit::Assertions#assert_include (method)">#assert_include</a></span>, <span class='object_link'><a href="Assertions.html#assert_instance_of-instance_method" title="Test::Unit::Assertions#assert_instance_of (method)">#assert_instance_of</a></span>, <span class='object_link'><a href="Assertions.html#assert_kind_of-instance_method" title="Test::Unit::Assertions#assert_kind_of (method)">#assert_kind_of</a></span>, <span class='object_link'><a href="Assertions.html#assert_match-instance_method" title="Test::Unit::Assertions#assert_match (method)">#assert_match</a></span>, <span class='object_link'><a href="Assertions.html#assert_nil-instance_method" title="Test::Unit::Assertions#assert_nil (method)">#assert_nil</a></span>, <span class='object_link'><a href="Assertions.html#assert_no_match-instance_method" title="Test::Unit::Assertions#assert_no_match (method)">#assert_no_match</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_const_defined-instance_method" title="Test::Unit::Assertions#assert_not_const_defined (method)">#assert_not_const_defined</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_empty-instance_method" title="Test::Unit::Assertions#assert_not_empty (method)">#assert_not_empty</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_equal-instance_method" title="Test::Unit::Assertions#assert_not_equal (method)">#assert_not_equal</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_in_delta-instance_method" title="Test::Unit::Assertions#assert_not_in_delta (method)">#assert_not_in_delta</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_in_epsilon-instance_method" title="Test::Unit::Assertions#assert_not_in_epsilon (method)">#assert_not_in_epsilon</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_include-instance_method" title="Test::Unit::Assertions#assert_not_include (method)">#assert_not_include</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_instance_of-instance_method" title="Test::Unit::Assertions#assert_not_instance_of (method)">#assert_not_instance_of</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_kind_of-instance_method" title="Test::Unit::Assertions#assert_not_kind_of (method)">#assert_not_kind_of</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_match-instance_method" title="Test::Unit::Assertions#assert_not_match (method)">#assert_not_match</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_nil-instance_method" title="Test::Unit::Assertions#assert_not_nil (method)">#assert_not_nil</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_operator-instance_method" title="Test::Unit::Assertions#assert_not_operator (method)">#assert_not_operator</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_predicate-instance_method" title="Test::Unit::Assertions#assert_not_predicate (method)">#assert_not_predicate</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_respond_to-instance_method" title="Test::Unit::Assertions#assert_not_respond_to (method)">#assert_not_respond_to</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_same-instance_method" title="Test::Unit::Assertions#assert_not_same (method)">#assert_not_same</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_send-instance_method" title="Test::Unit::Assertions#assert_not_send (method)">#assert_not_send</a></span>, <span class='object_link'><a href="Assertions.html#assert_nothing_leaked_memory-instance_method" title="Test::Unit::Assertions#assert_nothing_leaked_memory (method)">#assert_nothing_leaked_memory</a></span>, <span class='object_link'><a href="Assertions.html#assert_nothing_raised-instance_method" title="Test::Unit::Assertions#assert_nothing_raised (method)">#assert_nothing_raised</a></span>, <span class='object_link'><a href="Assertions.html#assert_nothing_thrown-instance_method" title="Test::Unit::Assertions#assert_nothing_thrown (method)">#assert_nothing_thrown</a></span>, <span class='object_link'><a href="Assertions.html#assert_operator-instance_method" title="Test::Unit::Assertions#assert_operator (method)">#assert_operator</a></span>, <span class='object_link'><a href="Assertions.html#assert_path_exist-instance_method" title="Test::Unit::Assertions#assert_path_exist (method)">#assert_path_exist</a></span>, <span class='object_link'><a href="Assertions.html#assert_path_not_exist-instance_method" title="Test::Unit::Assertions#assert_path_not_exist (method)">#assert_path_not_exist</a></span>, <span class='object_link'><a href="Assertions.html#assert_predicate-instance_method" title="Test::Unit::Assertions#assert_predicate (method)">#assert_predicate</a></span>, <span class='object_link'><a href="Assertions.html#assert_raise-instance_method" title="Test::Unit::Assertions#assert_raise (method)">#assert_raise</a></span>, <span class='object_link'><a href="Assertions.html#assert_raise_kind_of-instance_method" title="Test::Unit::Assertions#assert_raise_kind_of (method)">#assert_raise_kind_of</a></span>, <span class='object_link'><a href="Assertions.html#assert_raise_message-instance_method" title="Test::Unit::Assertions#assert_raise_message (method)">#assert_raise_message</a></span>, <span class='object_link'><a href="Assertions.html#assert_raise_with_message-instance_method" title="Test::Unit::Assertions#assert_raise_with_message (method)">#assert_raise_with_message</a></span>, <span class='object_link'><a href="Assertions.html#assert_respond_to-instance_method" title="Test::Unit::Assertions#assert_respond_to (method)">#assert_respond_to</a></span>, <span class='object_link'><a href="Assertions.html#assert_same-instance_method" title="Test::Unit::Assertions#assert_same (method)">#assert_same</a></span>, <span class='object_link'><a href="Assertions.html#assert_send-instance_method" title="Test::Unit::Assertions#assert_send (method)">#assert_send</a></span>, <span class='object_link'><a href="Assertions.html#assert_throw-instance_method" title="Test::Unit::Assertions#assert_throw (method)">#assert_throw</a></span>, <span class='object_link'><a href="Assertions.html#assert_true-instance_method" title="Test::Unit::Assertions#assert_true (method)">#assert_true</a></span>, <span class='object_link'><a href="Assertions.html#build_message-instance_method" title="Test::Unit::Assertions#build_message (method)">#build_message</a></span>, <span class='object_link'><a href="Assertions.html#flunk-instance_method" title="Test::Unit::Assertions#flunk (method)">#flunk</a></span>, <span class='object_link'><a href="Assertions.html#refute-instance_method" title="Test::Unit::Assertions#refute (method)">#refute</a></span>, <span class='object_link'><a href="Assertions.html#use_pp=-class_method" title="Test::Unit::Assertions.use_pp= (method)">use_pp=</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="Assertions.html#assert-instance_method" title="Test::Unit::Assertions#assert (method)">#assert</a></span>, <span class='object_link'><a href="Assertions.html#assert_alias_method-instance_method" title="Test::Unit::Assertions#assert_alias_method (method)">#assert_alias_method</a></span>, <span class='object_link'><a href="Assertions.html#assert_all-instance_method" title="Test::Unit::Assertions#assert_all (method)">#assert_all</a></span>, <span class='object_link'><a href="Assertions.html#assert_block-instance_method" title="Test::Unit::Assertions#assert_block (method)">#assert_block</a></span>, <span class='object_link'><a href="Assertions.html#assert_boolean-instance_method" title="Test::Unit::Assertions#assert_boolean (method)">#assert_boolean</a></span>, <span class='object_link'><a href="Assertions.html#assert_compare-instance_method" title="Test::Unit::Assertions#assert_compare (method)">#assert_compare</a></span>, <span class='object_link'><a href="Assertions.html#assert_const_defined-instance_method" title="Test::Unit::Assertions#assert_const_defined (method)">#assert_const_defined</a></span>, <span class='object_link'><a href="Assertions.html#assert_empty-instance_method" title="Test::Unit::Assertions#assert_empty (method)">#assert_empty</a></span>, <span class='object_link'><a href="Assertions.html#assert_equal-instance_method" title="Test::Unit::Assertions#assert_equal (method)">#assert_equal</a></span>, <span class='object_link'><a href="Assertions.html#assert_fail_assertion-instance_method" title="Test::Unit::Assertions#assert_fail_assertion (method)">#assert_fail_assertion</a></span>, <span class='object_link'><a href="Assertions.html#assert_false-instance_method" title="Test::Unit::Assertions#assert_false (method)">#assert_false</a></span>, <span class='object_link'><a href="Assertions.html#assert_in_delta-instance_method" title="Test::Unit::Assertions#assert_in_delta (method)">#assert_in_delta</a></span>, <span class='object_link'><a href="Assertions.html#assert_in_epsilon-instance_method" title="Test::Unit::Assertions#assert_in_epsilon (method)">#assert_in_epsilon</a></span>, <span class='object_link'><a href="Assertions.html#assert_include-instance_method" title="Test::Unit::Assertions#assert_include (method)">#assert_include</a></span>, <span class='object_link'><a href="Assertions.html#assert_instance_of-instance_method" title="Test::Unit::Assertions#assert_instance_of (method)">#assert_instance_of</a></span>, <span class='object_link'><a href="Assertions.html#assert_kind_of-instance_method" title="Test::Unit::Assertions#assert_kind_of (method)">#assert_kind_of</a></span>, <span class='object_link'><a href="Assertions.html#assert_match-instance_method" title="Test::Unit::Assertions#assert_match (method)">#assert_match</a></span>, <span class='object_link'><a href="Assertions.html#assert_nil-instance_method" title="Test::Unit::Assertions#assert_nil (method)">#assert_nil</a></span>, <span class='object_link'><a href="Assertions.html#assert_no_match-instance_method" title="Test::Unit::Assertions#assert_no_match (method)">#assert_no_match</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_const_defined-instance_method" title="Test::Unit::Assertions#assert_not_const_defined (method)">#assert_not_const_defined</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_empty-instance_method" title="Test::Unit::Assertions#assert_not_empty (method)">#assert_not_empty</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_equal-instance_method" title="Test::Unit::Assertions#assert_not_equal (method)">#assert_not_equal</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_in_delta-instance_method" title="Test::Unit::Assertions#assert_not_in_delta (method)">#assert_not_in_delta</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_in_epsilon-instance_method" title="Test::Unit::Assertions#assert_not_in_epsilon (method)">#assert_not_in_epsilon</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_include-instance_method" title="Test::Unit::Assertions#assert_not_include (method)">#assert_not_include</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_instance_of-instance_method" title="Test::Unit::Assertions#assert_not_instance_of (method)">#assert_not_instance_of</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_kind_of-instance_method" title="Test::Unit::Assertions#assert_not_kind_of (method)">#assert_not_kind_of</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_match-instance_method" title="Test::Unit::Assertions#assert_not_match (method)">#assert_not_match</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_nil-instance_method" title="Test::Unit::Assertions#assert_not_nil (method)">#assert_not_nil</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_operator-instance_method" title="Test::Unit::Assertions#assert_not_operator (method)">#assert_not_operator</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_predicate-instance_method" title="Test::Unit::Assertions#assert_not_predicate (method)">#assert_not_predicate</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_respond_to-instance_method" title="Test::Unit::Assertions#assert_not_respond_to (method)">#assert_not_respond_to</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_same-instance_method" title="Test::Unit::Assertions#assert_not_same (method)">#assert_not_same</a></span>, <span class='object_link'><a href="Assertions.html#assert_not_send-instance_method" title="Test::Unit::Assertions#assert_not_send (method)">#assert_not_send</a></span>, <span class='object_link'><a href="Assertions.html#assert_nothing_leaked_memory-instance_method" title="Test::Unit::Assertions#assert_nothing_leaked_memory (method)">#assert_nothing_leaked_memory</a></span>, <span class='object_link'><a href="Assertions.html#assert_nothing_raised-instance_method" title="Test::Unit::Assertions#assert_nothing_raised (method)">#assert_nothing_raised</a></span>, <span class='object_link'><a href="Assertions.html#assert_nothing_thrown-instance_method" title="Test::Unit::Assertions#assert_nothing_thrown (method)">#assert_nothing_thrown</a></span>, <span class='object_link'><a href="Assertions.html#assert_operator-instance_method" title="Test::Unit::Assertions#assert_operator (method)">#assert_operator</a></span>, <span class='object_link'><a href="Assertions.html#assert_output-instance_method" title="Test::Unit::Assertions#assert_output (method)">#assert_output</a></span>, <span class='object_link'><a href="Assertions.html#assert_path_exist-instance_method" title="Test::Unit::Assertions#assert_path_exist (method)">#assert_path_exist</a></span>, <span class='object_link'><a href="Assertions.html#assert_path_not_exist-instance_method" title="Test::Unit::Assertions#assert_path_not_exist (method)">#assert_path_not_exist</a></span>, <span class='object_link'><a href="Assertions.html#assert_predicate-instance_method" title="Test::Unit::Assertions#assert_predicate (method)">#assert_predicate</a></span>, <span class='object_link'><a href="Assertions.html#assert_raise-instance_method" title="Test::Unit::Assertions#assert_raise (method)">#assert_raise</a></span>, <span class='object_link'><a href="Assertions.html#assert_raise_kind_of-instance_method" title="Test::Unit::Assertions#assert_raise_kind_of (method)">#assert_raise_kind_of</a></span>, <span class='object_link'><a href="Assertions.html#assert_raise_message-instance_method" title="Test::Unit::Assertions#assert_raise_message (method)">#assert_raise_message</a></span>, <span class='object_link'><a href="Assertions.html#assert_raise_with_message-instance_method" title="Test::Unit::Assertions#assert_raise_with_message (method)">#assert_raise_with_message</a></span>, <span class='object_link'><a href="Assertions.html#assert_respond_to-instance_method" title="Test::Unit::Assertions#assert_respond_to (method)">#assert_respond_to</a></span>, <span class='object_link'><a href="Assertions.html#assert_same-instance_method" title="Test::Unit::Assertions#assert_same (method)">#assert_same</a></span>, <span class='object_link'><a href="Assertions.html#assert_send-instance_method" title="Test::Unit::Assertions#assert_send (method)">#assert_send</a></span>, <span class='object_link'><a href="Assertions.html#assert_silent-instance_method" title="Test::Unit::Assertions#assert_silent (method)">#assert_silent</a></span>, <span class='object_link'><a href="Assertions.html#assert_throw-instance_method" title="Test::Unit::Assertions#assert_throw (method)">#assert_throw</a></span>, <span class='object_link'><a href="Assertions.html#assert_true-instance_method" title="Test::Unit::Assertions#assert_true (method)">#assert_true</a></span>, <span class='object_link'><a href="Assertions.html#build_message-instance_method" title="Test::Unit::Assertions#build_message (method)">#build_message</a></span>, <span class='object_link'><a href="Assertions.html#flunk-instance_method" title="Test::Unit::Assertions#flunk (method)">#flunk</a></span>, <span class='object_link'><a href="Assertions.html#refute-instance_method" title="Test::Unit::Assertions#refute (method)">#refute</a></span>, <span class='object_link'><a href="Assertions.html#use_pp=-class_method" title="Test::Unit::Assertions.use_pp= (method)">use_pp=</a></span></p>
 
   
   
@@ -1500,7 +1661,7 @@ end
   
   
   <h3 class="inherited">Methods included from <span class='object_link'><a href="TestCaseOmissionSupport.html" title="Test::Unit::TestCaseOmissionSupport (module)">TestCaseOmissionSupport</a></span></h3>
-  <p class="inherited"><span class='object_link'><a href="TestCaseOmissionSupport.html#omit-instance_method" title="Test::Unit::TestCaseOmissionSupport#omit (method)">#omit</a></span>, <span class='object_link'><a href="TestCaseOmissionSupport.html#omit_if-instance_method" title="Test::Unit::TestCaseOmissionSupport#omit_if (method)">#omit_if</a></span>, <span class='object_link'><a href="TestCaseOmissionSupport.html#omit_unless-instance_method" title="Test::Unit::TestCaseOmissionSupport#omit_unless (method)">#omit_unless</a></span></p>
+  <p class="inherited"><span class='object_link'><a href="TestCaseOmissionSupport.html#omit-instance_method" title="Test::Unit::TestCaseOmissionSupport#omit (method)">#omit</a></span>, <span class='object_link'><a href="TestCaseOmissionSupport.html#omit_if-instance_method" title="Test::Unit::TestCaseOmissionSupport#omit_if (method)">#omit_if</a></span>, <span class='object_link'><a href="TestCaseOmissionSupport.html#omit_unless-instance_method" title="Test::Unit::TestCaseOmissionSupport#omit_unless (method)">#omit_unless</a></span>, <span class='object_link'><a href="TestCaseOmissionSupport.html#skip-instance_method" title="Test::Unit::TestCaseOmissionSupport#skip (method)">#skip</a></span>, <span class='object_link'><a href="TestCaseOmissionSupport.html#skipped%3F-instance_method" title="Test::Unit::TestCaseOmissionSupport#skipped? (method)">#skipped?</a></span></p>
 
   
   
@@ -1530,6 +1691,11 @@ end
   
   
   
+  
+  
+  <h3 class="inherited">Methods included from <span class='object_link'><a href="ErrorHandler.html" title="Test::Unit::ErrorHandler (module)">ErrorHandler</a></span></h3>
+  <p class="inherited"><span class='object_link'><a href="ErrorHandler.html#error%3F-instance_method" title="Test::Unit::ErrorHandler#error? (method)">#error?</a></span></p>
+
   
   
   
@@ -2003,6 +2169,207 @@ end
   <span class='rbrace'>}</span>
   <span class='id identifier rubyid_added_method_names'>added_method_names</span><span class='lbracket'>[</span><span class='id identifier rubyid_stringified_name'>stringified_name</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='kw'>true</span>
   <span class='const'><span class='object_link'><a href="AutoRunnerLoader.html" title="Test::Unit::AutoRunnerLoader (module)">AutoRunnerLoader</a></span></span><span class='period'>.</span><span class='id identifier rubyid_check'><span class='object_link'><a href="AutoRunnerLoader.html#check-class_method" title="Test::Unit::AutoRunnerLoader.check (method)">check</a></span></span><span class='lparen'>(</span><span class='kw'>self</span><span class='comma'>,</span> <span class='id identifier rubyid_stringified_name'>stringified_name</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="notify_no_assertions=-class_method">
+  
+    .<strong>notify_no_assertions=</strong>(boolean)  &#x21d2; <tt>void</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p class="note returns_void">This method returns an undefined value.</p><p>Sets whether tests without assertions are notified. Sub
+test cases inherit it.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <h4 class="tag_title">Examples:</h4>
+    
+      
+        <h5 class="example_title"><div class='inline'><p>Notify tests without assertions</p>
+</div></h5>
+      
+      <pre class="example code"><code><span class='kw'>class</span> <span class='const'>TestMyClass</span> <span class='op'>&lt;</span> <span class='const'><span class='object_link'><a href="../../Test.html" title="Test (module)">Test</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="../Unit.html" title="Test::Unit (module)">Unit</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="" title="Test::Unit::TestCase (class)">TestCase</a></span></span>
+  <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_notify_no_assertions'>notify_no_assertions</span> <span class='op'>=</span> <span class='kw'>true</span>
+
+  <span class='kw'>def</span> <span class='id identifier rubyid_test_no_assertions'>test_no_assertions</span>
+    <span class='comment'># This is notified.
+</span>  <span class='kw'>end</span>
+<span class='kw'>end</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>boolean</span>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Since:</p>
+<ul class="since">
+  
+    <li>
+      
+      
+      
+      
+        
+        <div class='inline'><p>3.7.9</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+183
+184
+185
+186</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/testcase.rb', line 183</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_notify_no_assertions='>notify_no_assertions=</span><span class='lparen'>(</span><span class='id identifier rubyid_boolean'>boolean</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_redefine_singleton_method'>redefine_singleton_method</span><span class='lparen'>(</span><span class='symbol'>:notify_no_assertions?</span><span class='comma'>,</span>
+                            <span class='op'>&amp;</span><span class='const'><span class='object_link'><a href="../Unit.html" title="Test::Unit (module)">Unit</a></span></span><span class='period'>.</span><span class='id identifier rubyid_shareable_lambda'><span class='object_link'><a href="../Unit.html#shareable_lambda-class_method" title="Test::Unit.shareable_lambda (method)">shareable_lambda</a></span></span> <span class='lbrace'>{</span><span class='id identifier rubyid_boolean'>boolean</span><span class='rbrace'>}</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="notify_no_assertions?-class_method">
+  
+    .<strong>notify_no_assertions?</strong>  &#x21d2; <tt>Boolean</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Indicates whether tests without assertions are notified.
+This returns <code>false</code> by default. Use
+<span class='object_link'><a href="#notify_no_assertions=-class_method" title="Test::Unit::TestCase.notify_no_assertions= (method)">notify_no_assertions=</a></span> to change it. The default can also
+be changed by <code>--notify-no-assertions</code>.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+<p class="tag_title">Since:</p>
+<ul class="since">
+  
+    <li>
+      
+      
+      
+      
+        
+        <div class='inline'><p>3.7.9</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+163
+164
+165</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/testcase.rb', line 163</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_notify_no_assertions?'>notify_no_assertions?</span>
+  <span class='kw'>false</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="on_ractor_start-class_method">
+  
+    .<strong>on_ractor_start</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+196
+197
+198
+199
+200
+201
+202
+203</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/testcase.rb', line 196</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_on_ractor_start'>on_ractor_start</span>
+  <span class='const'><span class='object_link'><a href="Util.html" title="Test::Unit::Util (module)">Util</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Util/BacktraceFilter.html" title="Test::Unit::Util::BacktraceFilter (module)">BacktraceFilter</a></span></span><span class='period'>.</span><span class='id identifier rubyid_on_ractor_start'><span class='object_link'><a href="Util/BacktraceFilter.html#on_ractor_start-class_method" title="Test::Unit::Util::BacktraceFilter.on_ractor_start (method)">on_ractor_start</a></span></span>
+  <span class='const'>Ractor</span><span class='period'>.</span><span class='id identifier rubyid_make_shareable'>make_shareable</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="ExceptionHandler.html" title="Test::Unit::ExceptionHandler (module)">ExceptionHandler</a></span></span><span class='period'>.</span><span class='id identifier rubyid_exception_handlers'><span class='object_link'><a href="ExceptionHandler.html#exception_handlers-class_method" title="Test::Unit::ExceptionHandler.exception_handlers (method)">exception_handlers</a></span></span><span class='rparen'>)</span>
+  <span class='const'>Ractor</span><span class='period'>.</span><span class='id identifier rubyid_make_shareable'>make_shareable</span><span class='lparen'>(</span><span class='ivar'>@added_method_names</span><span class='rparen'>)</span>
+  <span class='const'>Ractor</span><span class='period'>.</span><span class='id identifier rubyid_make_shareable'>make_shareable</span><span class='lparen'>(</span><span class='ivar'>@attributes_table</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_find_parent_test_case'>find_parent_test_case</span>
+  <span class='id identifier rubyid_fixture'>fixture</span><span class='period'>.</span><span class='id identifier rubyid_on_ractor_start'>on_ractor_start</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -2667,9 +3034,62 @@ end
 </div>
     
       <div class="method_details ">
+  <h3 class="signature " id="test_case?-class_method">
+  
+    .<strong>test_case?</strong>  &#x21d2; <tt>Boolean</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+192
+193
+194</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/testcase.rb', line 192</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_test_case?'>test_case?</span>
+  <span class='kw'>true</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
   <h3 class="signature " id="test_defined?-class_method">
   
-    .<strong>test_defined?</strong>(query)  &#x21d2; <tt>Boolean</tt> 
+    .<strong>test_defined?</strong>(query)  &#x21d2; <tt>Object</tt> 
   
 
   
@@ -2684,26 +3104,7 @@ defined.</p>
   </div>
 </div>
 <div class="tags">
-  <p class="tag_title">Parameters:</p>
-<ul class="param">
   
-    <li>
-      
-        <span class='name'>query</span>
-      
-      
-        <span class='type'>(<tt>Hash</tt>)</span>
-      
-      
-      
-        &mdash;
-        <div class='inline'><p>a customizable set of options</p>
-</div>
-      
-    </li>
-  
-</ul>
-
   
     
     
@@ -2758,19 +3159,6 @@ defined.</p>
     </ul>
   
 
-<p class="tag_title">Returns:</p>
-<ul class="return">
-  
-    <li>
-      
-      
-        <span class='type'>(<tt>Boolean</tt>)</span>
-      
-      
-      
-    </li>
-  
-</ul>
 
 </div><table class="source_code">
   <tr>
@@ -2889,6 +3277,59 @@ defined.</p>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_test_order='>test_order=</span><span class='lparen'>(</span><span class='id identifier rubyid_order'>order</span><span class='rparen'>)</span>
   <span class='cvar'>@@test_orders</span><span class='lbracket'>[</span><span class='kw'>self</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_order'>order</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="test_suite?-class_method">
+  
+    .<strong>test_suite?</strong>  &#x21d2; <tt>Boolean</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+188
+189
+190</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/testcase.rb', line 188</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_test_suite?'>test_suite?</span>
+  <span class='kw'>false</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -3105,6 +3546,132 @@ example, we may add a new hook in #run.</p>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_add_pass'>add_pass</span>
   <span class='id identifier rubyid_current_result'>current_result</span><span class='period'>.</span><span class='id identifier rubyid_add_pass'>add_pass</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="assertions-instance_method">
+  
+    #<strong>assertions</strong>  &#x21d2; <tt>Integer</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns the number of assertions in this test. This is for
+Minitest compatibility.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Integer</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+975
+976
+977</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/testcase.rb', line 975</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_assertions'>assertions</span>
+  <span class='ivar'>@internal_data</span><span class='period'>.</span><span class='id identifier rubyid_n_assertions'>n_assertions</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="assertions=-instance_method">
+  
+    #<strong>assertions=</strong>(n_assertions)  &#x21d2; <tt>void</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p class="note returns_void">This method returns an undefined value.</p><p>Sets the number of assertions in this test. Increased
+assertions are also added to the current result. Decreasing
+is ignored. This is for Minitest compatibility.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+  <div class="examples">
+    <h4 class="tag_title">Examples:</h4>
+    
+      
+        <h5 class="example_title"><div class='inline'><p>Add an assertion without an assertion method</p>
+</div></h5>
+      
+      <pre class="example code"><code><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_assertions'>assertions</span> <span class='op'>+=</span> <span class='int'>1</span></code></pre>
+    
+  </div>
+<p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>n_assertions</span>
+      
+      
+        <span class='type'>(<tt>Integer</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+988
+989
+990
+991
+992</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/test/unit/testcase.rb', line 988</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_assertions='>assertions=</span><span class='lparen'>(</span><span class='id identifier rubyid_n_assertions'>n_assertions</span><span class='rparen'>)</span>
+  <span class='lparen'>(</span><span class='id identifier rubyid_n_assertions'>n_assertions</span> <span class='op'>-</span> <span class='id identifier rubyid_assertions'>assertions</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_times'>times</span> <span class='kw'>do</span>
+    <span class='id identifier rubyid_add_assertion'>add_assertion</span>
+  <span class='kw'>end</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -3748,7 +4315,7 @@ suites, the test process exits with failure exit status.</p>
       <div class="method_details ">
   <h3 class="signature " id="run-instance_method">
   
-    #<strong>run</strong>(worker_context)  &#x21d2; <tt>Object</tt> 
+    #<strong>run</strong>(worker_context) {|FINISHED_OBJECT, _self| ... } &#x21d2; <tt>Object</tt> 
   
 
   
@@ -3765,6 +4332,38 @@ and errors in result.</p>
 </div>
 <div class="tags">
   
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="#FINISHED_OBJECT-constant" title="Test::Unit::TestCase::FINISHED_OBJECT (constant)">FINISHED_OBJECT</a></span></tt>, <tt>_self</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+<p class="tag_title">Yield Parameters:</p>
+<ul class="yieldparam">
+  
+    <li>
+      
+        <span class='name'>_self</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="" title="Test::Unit::TestCase (class)">Test::Unit::TestCase</a></span></tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>the object that the method was called on</p>
+</div>
+      
+    </li>
+  
+</ul>
 
 </div><table class="source_code">
   <tr>
@@ -4332,7 +4931,7 @@ for details.</p>
 </div>
 
       <div id="footer">
-  Generated on Tue Dec 23 21:28:50 2025 by
+  Generated on Wed Dec 23 21:58:02 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.1.2).
 </div>
